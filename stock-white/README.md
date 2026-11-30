@@ -1,10 +1,9 @@
-# Microduck — Stock White print library (Feetech)
+# Microduck — White/Black PETG print library (Feetech)
 
-Per-part STLs for printing a **stock white Microduck**, sorted by **material → color**.
+Per-part STLs for printing the Microduck **entirely in PETG**, sorted by colour.
 Geometry extracted from the Feetech Bambu Studio print project
 (`打印/microduck-飞特版-BambuStudio2026-11-19.3mf`, release v2.2). Units are mm,
-print-ready — but **re-slice with your own machine/material settings** (these carry
-no slicer profile).
+print-ready — **re-slice with your own machine settings** (no slicer profile baked in).
 
 > Source & license: CAD by **机械行者Robo**, **CC BY-NC-SA 4.0** (non-commercial,
 > attribution, share-alike). Companion repo: `fanhao375/microduck-replica-cad`.
@@ -12,29 +11,28 @@ no slicer profile).
 ## Folders
 
 ```
-PLA/White/    body & non-structural (20) — shells, neck, face, jaw, supports, roller bits
-PLA/Black/     eyes (1) — noenoeil
-PETG/White/   load-bearing (12) — legs, hips, ankles, feet, rigidity plates
-TPU/Orange/    beak (2) — jaw_soft, soft_mouth_top
-TPU/White/     soles (2) — sole_left, sole_right
-TPU/Black/     roller tires (4) — combined_tire  ·  roller variant only
+PETG/White/  body & structure (32) — shells, neck, face, jaw, legs, hips, ankles, feet, supports
+PETG/Black/  accents (9) — eyes, beak (jaw_soft + soft_mouth_top), soles, roller tires
 _plate-previews/  plate_1..6.png from the 3MF, to identify parts visually
 ```
 
-> Stock spec is all-PLA; we moved the load-bearing parts to **PETG** (duck falls
-> while learning to walk → PLA is brittle + softens under servo heat). Want pure
-> stock? Print the PETG folder in PLA too.
+**Everything is PETG** (Jacco's choice): tougher, less brittle, and more
+heat-resistant than PLA — good for a duck that falls while learning to walk.
+Filament: **white PETG** for the body, **black PETG** for the accents.
 
-## Material / colour plan
+> Trade-off vs. stock: the beak and soles are normally flexible TPU. In rigid
+> PETG they won't flex — fine cosmetically, just less grip/give. Reprint those in
+> TPU later if you want the squish.
 
-| Material · colour | Parts | Why |
-|---|---|---|
-| **TPU · orange** | `jaw_soft`, `soft_mouth_top` | the flexible orange **beak** |
-| **TPU · white** | `sole_left`, `sole_right` | grippy flexible **soles** |
-| **TPU · black** | `combined_tire` ×4 | roller-skate tires — **optional**, only for the roller variant |
-| **PETG · white** | `leg` ×2, `left/right_upper_leg`, `hip_l` ×2, `ankle_left`, `ankle_right1`, `foot_left/right`, `upper_leg_rigidity_plate` ×2 | load-bearing / impact |
-| **PLA · white** | shells, `neck` ×2, `neck_pitch`, `face_part`, `jaw`, `trunk_base`, motor/power/PCB supports, `yaw2roll` ×2, `yaw_roll_motion`, `roller_support` ×2, `bearing_roll` ×2 | body & structure |
-| **PLA · black** | `noenoeil` | eyes |
+## Colour plan
+
+| Colour | Parts |
+|---|---|
+| **White** | shells (`left/right_shell`, `top/bottom_head_shell`), `neck` ×2, `neck_pitch`, `face_part`, `jaw`, `trunk_base`, `leg` ×2, `left/right_upper_leg`, `hip_l` ×2, `ankle_left`, `ankle_right1`, `foot_left/right`, `upper_leg_rigidity_plate` ×2, `motor/power/PCB` supports, `yaw2roll` ×2, `yaw_roll_motion`, `roller_support` ×2, `bearing_roll` ×2 |
+| **Black** | `noenoeil` (eyes), `jaw_soft` + `soft_mouth_top` (beak), `sole_left/right` (soles), `combined_tire` ×4 (roller tires — optional) |
+
+**Roller-skate variant is optional** — skip `combined_tire`, `roller_support`,
+`bearing_roll`, `yaw2roll` for a normal walking duck.
 
 ## Notes on filenames
 
@@ -45,9 +43,8 @@ _plate-previews/  plate_1..6.png from the 3MF, to identify parts visually
 
 ## Printing on the Snapmaker A250 (NijnZeeMaker)
 
-- **Nozzle 1 = PETG** (235 °C), **Nozzle 2 = PLA** (200 °C). No TPU loaded by
-  default — swap filament for the `TPU/` parts (orange for the beak!).
-- Slicer doesn't know colour → load the right colour on the nozzle you use.
+- **PETG on nozzle 1** (235 °C / bed 65). Load **white** for the `White/` folder,
+  **black** for the `Black/` folder. The slicer doesn't know colour.
 - Start with **one small test part** (`noenoeil` or `banana_pcb_locker_PCB`) to
   dial in the first layer before the big shells.
 

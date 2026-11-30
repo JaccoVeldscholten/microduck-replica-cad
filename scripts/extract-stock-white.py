@@ -70,17 +70,11 @@ for obj in root.iter(CORE+'object'):
     if got: obj_meshes[K]=got
 
 def material(nm):
-    s=nm.lower()
-    if 'soft' in s or 'sole' in s or 'tire' in s or 'tyre' in s: return 'TPU'  # beak, soles, (roller tires)
-    # load-bearing / impact-prone -> PETG (tougher, less brittle, more heat-resistant)
-    if any(w in s for w in ('leg','hip','ankle','foot')): return 'PETG'
-    return 'PLA'
+    return 'PETG'   # Jacco prints the whole duck in PETG (white + black)
 def color(nm):
     s=nm.lower()
-    if 'noenoeil' in s or 'eye' in s: return 'Black'
-    if 'soft' in s: return 'Orange'    # the beak (jaw_soft + soft_mouth_top)
-    if 'tire' in s or 'tyre' in s: return 'Black'  # roller tires (optional)
-    if 'sole' in s: return 'White'     # soles — ask Jacco (grippy black is common)
+    # black accents: eyes, beak (soft parts), soles, roller tires; rest white
+    if any(w in s for w in ('noenoeil','eye','soft','sole','tire','tyre')): return 'Black'
     return 'White'
 def write_stl(path,V,T):
     with open(path,'wb') as f:
