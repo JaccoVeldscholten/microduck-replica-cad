@@ -71,13 +71,17 @@ for obj in root.iter(CORE+'object'):
 
 def material(nm):
     s=nm.lower()
-    if 'soft' in s or 'tire' in s or 'tyre' in s: return 'TPU'
+    if 'soft' in s or 'sole' in s or 'tire' in s or 'tyre' in s: return 'TPU'  # beak, soles, (roller tires)
     # load-bearing / impact-prone -> PETG (tougher, less brittle, more heat-resistant)
-    if any(w in s for w in ('leg','hip','ankle','foot','sole')): return 'PETG'
+    if any(w in s for w in ('leg','hip','ankle','foot')): return 'PETG'
     return 'PLA'
 def color(nm):
     s=nm.lower()
-    return 'Black' if ('noenoeil' in s or 'eye' in s) else 'White'
+    if 'noenoeil' in s or 'eye' in s: return 'Black'
+    if 'soft' in s: return 'Orange'    # the beak (jaw_soft + soft_mouth_top)
+    if 'tire' in s or 'tyre' in s: return 'Black'  # roller tires (optional)
+    if 'sole' in s: return 'White'     # soles — ask Jacco (grippy black is common)
+    return 'White'
 def write_stl(path,V,T):
     with open(path,'wb') as f:
         f.write(b'\0'*80); f.write(struct.pack('<I',len(T)))
