@@ -71,7 +71,10 @@ for obj in root.iter(CORE+'object'):
 
 def material(nm):
     s=nm.lower()
-    return 'TPU' if ('soft' in s or 'tire' in s or 'tyre' in s) else 'PLA'
+    if 'soft' in s or 'tire' in s or 'tyre' in s: return 'TPU'
+    # load-bearing / impact-prone -> PETG (tougher, less brittle, more heat-resistant)
+    if any(w in s for w in ('leg','hip','ankle','foot','sole')): return 'PETG'
+    return 'PLA'
 def color(nm):
     s=nm.lower()
     return 'Black' if ('noenoeil' in s or 'eye' in s) else 'White'

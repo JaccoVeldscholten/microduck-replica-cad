@@ -12,23 +12,28 @@ no slicer profile).
 ## Folders
 
 ```
-PLA/White/   body & structure (34 parts) — print in white PLA
+PLA/White/   body & non-structural (20 parts) — shells, neck, face, supports, roller bits
 PLA/Black/   noenoeil (eyes) — one black accent part
-TPU/White/   flexible parts — print in TPU (see list)
-PETG/White/  empty — optional: reprint load-bearing parts (hips/ankles/legs) in PETG for strength
+PETG/White/  load-bearing (14 parts) — legs, hips, ankles, feet, soles, rigidity plates
+TPU/White/   flexible (6 parts) — jaw_soft, soft_mouth_top, combined_tire ×4
 _plate-previews/  plate_1..6.png from the 3MF, to identify parts visually
 ```
 
-## Material plan (the important bit)
+> Stock spec is all-PLA; we moved the load-bearing parts to **PETG** because the
+> duck falls while learning to walk and PLA is brittle + softens under servo heat.
+> Prefer pure-stock? Just print the PETG folder in PLA too.
 
-| Material | Parts | Notes |
+## Material plan
+
+| Material | Parts | Why |
 |---|---|---|
-| **PLA (white)** | shells, head shells, neck(s), legs, hips, feet, soles, ankles, face, jaw (hard), trunk_base, motor/power/PCB supports, yaw/roll parts | the whole visible body — stock = white |
-| **PLA (black)** | `noenoeil` (eyes) | contrast accent; move to White if you want an all-white duck |
-| **TPU** | `jaw_soft`, `soft_mouth_top`, `combined_tire` ×4 | flexible — **must be TPU**, not PLA |
+| **PETG (white)** | `leg` ×2 · `left/right_upper_leg` · `hip_l` ×2 · `ankle_left` · `ankle_right1` · `foot_left/right` · `sole_left/right` · `upper_leg_rigidity_plate` ×2 | load-bearing / impact — tougher, less brittle, more heat-resistant |
+| **PLA (white)** | shells, neck(s), neck_pitch, face_part, jaw, trunk_base, motor/power/PCB supports, yaw/roll, roller_support ×2, bearing_roll ×2 | non-structural body — stock = white |
+| **PLA (black)** | `noenoeil` (eyes) | contrast accent; move to White for all-white |
+| **TPU** | `jaw_soft`, `soft_mouth_top`, `combined_tire` ×4 | flexible — **must be TPU** |
 
 **Roller-skate variant (optional):** `combined_tire` ×4 (TPU), `roller_support` ×2,
-`bearing_roll` ×2, `yaw2roll`. Skip these for a normal walking duck.
+`bearing_roll` ×2, `yaw2roll` ×2. Skip for a normal walking duck.
 
 ## Notes on filenames
 
@@ -37,13 +42,13 @@ _plate-previews/  plate_1..6.png from the 3MF, to identify parts visually
   previews / assembly manual (`../安装说明书`) before printing a full set.
 - `ankle_right1` keeps its source numbering; it's the right ankle.
 
-## Printing on the Snapmaker A250
+## Printing on the Snapmaker A250 (NijnZeeMaker)
 
-- **PLA** on the PLA extruder; standard PLA profile. Most body parts print fine
-  flat; shells may want supports — check orientation against the plate previews.
-- **TPU** needs a flexible-filament-capable setup and slow speed; print the
-  `TPU/` parts separately.
-- Start with **one small test part** (e.g. `noenoeil` or `banana_pcb_locker_PCB`)
-  to dial in the first layer before committing to the big shells.
+- **Nozzle 1 = PETG** (235 °C), **Nozzle 2 = PLA** (200 °C). No TPU loaded by
+  default — swap filament for the `TPU/` parts.
+- Slicer doesn't know colour → load **white** on the nozzle you use for the body.
+- Start with **one small test part** (`noenoeil` or `banana_pcb_locker_PCB`) to
+  dial in the first layer before the big shells.
 
-Regenerate this library from the 3MF with `scripts/extract-stock-white.py` (see repo root).
+Regenerate from the 3MF: `scripts/extract-stock-white.py <3mf-unzip-dir> <out-dir>`
+(note: it clears the out-dir, so this README is restored from git).
