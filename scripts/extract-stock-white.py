@@ -69,12 +69,42 @@ for obj in root.iter(CORE+'object'):
                     if cid in d: got.append(d[cid]); break
     if got: obj_meshes[K]=got
 
+# build transforms: top-level object id -> 12-float 3MF matrix (plate orientation)
+build_tf={}
+_b=root.find(CORE+'build')
+if _b is not None:
+    for _it in _b.findall(CORE+'item'):
+        _tf=_it.get('transform')
+        if _tf: build_tf[_it.get('objectid')]=[float(x) for x in _tf.split()]
+def apply_tf(V,m):
+    return [(m[0]*x+m[3]*y+m[6]*z+m[9],
+             m[1]*x+m[4]*y+m[7]*z+m[10],
+             m[2]*x+m[5]*y+m[8]*z+m[11]) for (x,y,z) in V]
+def zheight(V): zs=[p[2] for p in V]; return max(zs)-min(zs)
+def normalize(V):  # drop to bed (minZ->0), centre XY on origin
+    xs=[p[0] for p in V]; ys=[p[1] for p in V]; zs=[p[2] for p in V]
+    cx=(min(xs)+max(xs))/2; cy=(min(ys)+max(ys))/2; mz=min(zs)
+    return [(x-cx,y-cy,z-mz) for (x,y,z) in V]
+
 def material(nm):
-    return 'PETG'   # Jacco prints the whole duck in PETG (white + black)
+    s=nm.lower()
+    # TPU accents: eye, beak (soft parts), soles
+    if any(w in s for w in ('noenoeil','eye','soft','sole')): return 'TPU'
+    return 'PETG'
 def color(nm):
     s=nm.lower()
-    # black accents: eyes, beak (soft parts), soles, roller tires; rest white
-    if any(w in s for w in ('noenoeil','eye','soft','sole','tire','tyre')): return 'Black'
+    # TPU accents in stock colours (adjustable)
+    if 'noenoeil' in s or 'eye' in s: return 'Yellow'
+    if 'sole' in s: return 'Yellow'
+    if 'soft' in s: return 'Red'
+    # PETG: thigh shells stay white
+    if 'upper_leg' in s: return 'White'
+    # PETG black = servo / mechanical brackets (black in the stock build)
+    if any(w in s for w in ('motor_support','neck_pitch','hip','ankle','yaw',
+                            'rigidity','bearing','roller_support','banana',
+                            'power_support','tire','tyre','leg')):
+        return 'Black'
+    # PETG white = outer shells / body / head / neck covers / face / jaw / feet / trunk
     return 'White'
 def write_stl(path,V,T):
     with open(path,'wb') as f:
@@ -95,6 +125,10 @@ for K,name in names.items():
     V=[];T=[];off=0
     for v,t in obj_meshes[K]:
         V+=v; T+=[(a+off,b+off,c+off) for a,b,c in t]; off+=len(v)
+    # pick the flatter orientation: raw mesh vs 3MF plate transform
+    cands=[V]
+    if K in build_tf: cands.append(apply_tf(V,build_tf[K]))
+    V=normalize(min(cands,key=zheight))
     d=os.path.join(OUT,mat,col); os.makedirs(d,exist_ok=True)
     key=(mat,col,eng); used[key]=used.get(key,0)+1
     fn=eng if used[key]==1 else '%s_%d'%(eng,used[key])
