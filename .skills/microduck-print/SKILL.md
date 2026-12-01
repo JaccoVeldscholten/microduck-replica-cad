@@ -93,6 +93,9 @@ global **`3d-print`** skill — read that too. This skill is the duck-specific l
    job starts via the HA "Bed leeg → start volgende" push or `wachtrij_volgende_starten`.
 
 ## Print gotchas
+- **Hung start (2026-12-01):** `status=RUNNING` but `printStatus=Idle`, `fileName=null`, head at Z 0.2 for
+  a long time = the job never really started. Real start shows `printStatus=Printing` + fileName. Fix: Jacco
+  reboots the printer, wait until it answers again, then restart the job (bed is empty).
 - Wifi **drops mid-call** ("No route to host" / timeout / Cloudflare 502). Don't give
   up — a 502 often means the NAS container is **busy uploading** (good sign). Wait
   ~70s, then `printer_status()` to see if it went RUNNING. Retry starts.
