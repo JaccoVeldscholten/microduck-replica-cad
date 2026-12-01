@@ -16,7 +16,7 @@ Colour is written out in text (Jacco is colour-blind).
 | 1 | yaw2roll | 1/2 | black PETG | duck_yaw2roll | 17 min | done 2026-12-01 | reprint without support (prettier); first test piece (with support) = spare |
 | 2 | yaw2roll | 2/2 | black PETG | duck_yaw2roll | 17 min | done 2026-12-01 | no support (only tiny overhangs) |
 | 3 | yaw_roll_motion | 1 | black PETG | duck_yaw_roll_motion | 41 min | done 2026-12-01 | old one (servo_b) was upside down |
-| 4 | neck_pitch | 1 | black PETG | duck_neck_pitch | 43 min | printing | old one (servo_b) was upside down |
+| 4 | neck_pitch | 1 | black PETG | duck_neck_pitch | 43 min | printing | v1 upright done (spare); reprint tipped 90°, no support |
 | 5 | leg | 1/2 | black PETG | duck_leg | 24 min | queued #4 | servo_b print failed → reprint |
 | 6 | leg | 2/2 | black PETG | duck_leg | 24 min | queued #5 | |
 | 7 | hip_l | 1/2 | black PETG | duck_hip_l | 37 min | queued #6 | same part for both hips |
@@ -116,4 +116,5 @@ Not these: 6700 = 10×15×**4** (1 mm too thick), 6702 = **15**×21×4, 6703 = *
 | 2026-12-01 | duck_yaw2roll | OK | restarted 12:06 after printer reboot, no support |
 | 2026-12-01 | duck_yaw2roll (2/2) | OK | 12:34, wifi dropped mid-print, print continued |
 | 2026-12-01 | duck_yaw_roll_motion | OK | 12:55 |
-| 2026-12-01 | duck_neck_pitch | printing | started ~13:50 |
+| 2026-12-01 | duck_neck_pitch | OK (spare) | 13:50, upright, old orientation |
+| 2026-12-01 | duck_neck_pitch (tipped) | printing | started ~14:20, no support |
