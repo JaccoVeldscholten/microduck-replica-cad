@@ -17,8 +17,8 @@ Colour is written out in text (Jacco is colour-blind).
 | 2 | yaw2roll | 2/2 | black PETG | duck_yaw2roll | 17 min | done 2026-12-01 | no support (only tiny overhangs) |
 | 3 | yaw_roll_motion | 1 | black PETG | duck_yaw_roll_motion | 41 min | done 2026-12-01 | old one (servo_b) was upside down |
 | 4 | neck_pitch | 1 | black PETG | duck_neck_pitch | 43 min | done 2026-12-01 | v1 upright done (spare); reprint tipped 90°, no support |
-| 5 | leg | 1/2 | black PETG | duck_leg | 24 min | printing | servo_b print failed → reprint |
-| 6 | leg | 2/2 | black PETG | duck_leg | 24 min | queued #5 | |
+| 5 | leg | 1/2 | black PETG | duck_leg | 24 min | done 2026-12-01 | servo_b print failed → reprint |
+| 6 | leg | 2/2 | black PETG | duck_leg | 24 min | printing | |
 | 7 | hip_l | 1/2 | black PETG | duck_hip_l | 37 min | queued #6 | same part for both hips |
 | 8 | hip_l | 2/2 | black PETG | duck_hip_l | 37 min | queued #7 | |
 | 9 | ankle_left | 1 | black PETG | duck_ankle_left | 63 min | queued #8 | |
@@ -57,7 +57,7 @@ Colour is written out in text (Jacco is colour-blind).
 | 34 | sole_left | 1 | yellow TPU | | | — | Jacco's choice (designer: hard) |
 | 35 | sole_right | 1 | yellow TPU | | | — | Jacco's choice (designer: hard) |
 
-**Progress:** 4/35 done · black 4/15 (1 printing, 11 queued) · white 0/15 · TPU 0/5.
+**Progress:** 5/35 done · black 5/15 (1 printing, 10 queued) · white 0/15 · TPU 0/5.
 Next: black parts via the queue ("Bed leeg → start volgende"), one part per job.
 
 ## Support decisions (Jacco, 2026-12-01, via review page)
@@ -118,4 +118,5 @@ Not these: 6700 = 10×15×**4** (1 mm too thick), 6702 = **15**×21×4, 6703 = *
 | 2026-12-01 | duck_yaw_roll_motion | OK | 12:55 |
 | 2026-12-01 | duck_neck_pitch | OK (spare) | 13:50, upright, old orientation |
 | 2026-12-01 | duck_neck_pitch (tipped) | OK, good quality | 14:20–14:46, no support |
-| 2026-12-01 | duck_leg (1/2) | printing | started 15:48, normaal support |
+| 2026-12-01 | duck_leg (1/2) | OK | 15:48, normaal support |
+| 2026-12-01 | duck_leg (2/2) | printing | started 16:43 |
