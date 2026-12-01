@@ -14,7 +14,7 @@ Colour is written out in text (Jacco is colour-blind).
 | # | Part | Qty | Colour | MCP model | Time/each | Status | Notes |
 |---|------|----:|--------|-----------|----------:|--------|-------|
 | 1 | yaw2roll | 1/2 | black PETG | duck_yaw2roll | 26 min | done 2026-12-01 | test piece OK (with tree support — not needed) |
-| 2 | yaw2roll | 2/2 | black PETG | duck_yaw2roll | 17 min | queued #1 | no support (only tiny overhangs) |
+| 2 | yaw2roll | 2/2 | black PETG | duck_yaw2roll | 17 min | printing | no support (only tiny overhangs) |
 | 3 | yaw_roll_motion | 1 | black PETG | duck_yaw_roll_motion | 41 min | queued #2 | old one (servo_b) was upside down |
 | 4 | neck_pitch | 1 | black PETG | duck_neck_pitch | 43 min | queued #3 | old one (servo_b) was upside down |
 | 5 | leg | 1/2 | black PETG | duck_leg | 24 min | queued #4 | servo_b print failed → reprint |
@@ -57,7 +57,7 @@ Colour is written out in text (Jacco is colour-blind).
 | 34 | sole_left | 1 | yellow TPU | | | — | Jacco's choice (designer: hard) |
 | 35 | sole_right | 1 | yellow TPU | | | — | Jacco's choice (designer: hard) |
 
-**Progress:** 1/35 done · black 1/15 (14 queued) · white 0/15 · TPU 0/5.
+**Progress:** 1/35 done · black 1/15 (1 printing, 13 queued) · white 0/15 · TPU 0/5.
 Next: black parts via the queue ("Bed leeg → start volgende"), one part per job.
 
 ## Not printed (optional roller-skate variant)
@@ -68,3 +68,4 @@ Next: black parts via the queue ("Bed leeg → start volgende"), one part per jo
 |------|-----------|--------|-------|
 | 2026-11-30 | zwart_servo_b | bad | old pipeline: wrong orientation + no support (yaw2roll ×2 floating, yaw_roll_motion + neck_pitch upside down); nothing usable — all reprint |
 | 2026-12-01 | duck_yaw2roll | OK | test piece: designer orientation + tree support; support turned out unnecessary for this part |
+| 2026-12-01 | duck_yaw2roll (2/2) | printing | started 10:55, no support |
