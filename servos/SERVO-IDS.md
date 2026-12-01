@@ -12,6 +12,8 @@ Bank layout: **right leg 10–14 · left leg 20–24 · head/neck 30–34** (+ d
 not a leg servo). All joints factory: `zero_raw=2048`, `direction=-1`, not yet
 per-unit calibrated.
 
+**Which servo goes in which printed part:** see [SERVO-PLACEMENT.md](SERVO-PLACEMENT.md).
+
 ## Programming log
 `status`: `—` = to do · `set YYYY-MM-DD` = ID written · add "tested" after a move test.
 `pen` = the number Jacco physically writes on the servo.

@@ -50,6 +50,10 @@ After every ID write, fill in that servo's row: `status` (`gezet YYYY-MM-DD`, ad
 "getest"), `pen` (what Jacco wrote on it with marker), `firmware`, `notes`. Jacco
 labels them physically with a pen in parallel — keep the table in sync. Commit + push.
 
+## Servo → printed part
+`servos/SERVO-PLACEMENT.md`: per ID which part the servo body sits in and what its horn drives
+(derived from the designer's MJCF `robot_walk.xml`). Use it during assembly.
+
 ## Procedure (one servo at a time)
 Servos arrive factory-default on **ID 1**. Connect **exactly one** servo while
 writing an ID (else you change the wrong one / cause an ID collision).
