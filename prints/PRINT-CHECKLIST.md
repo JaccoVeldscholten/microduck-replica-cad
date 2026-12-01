@@ -16,8 +16,8 @@ Colour is written out in text (Jacco is colour-blind).
 | 2 | yaw2roll | 2/2 | black PETG | duck_yaw2roll | 26 min | sliced | |
 | 3 | yaw_roll_motion | 1 | black PETG | duck_yaw_roll_motion | 41 min | sliced | old one (servo_b) was upside down |
 | 4 | neck_pitch | 1 | black PETG | duck_neck_pitch | 43 min | sliced | old one (servo_b) was upside down |
-| 5 | leg | 1/2 | black PETG | duck_leg | 24 min | check | printed in servo_b without support — usable? |
-| 6 | leg | 2/2 | black PETG | duck_leg | 24 min | check | printed in servo_b without support — usable? |
+| 5 | leg | 1/2 | black PETG | duck_leg | 24 min | sliced | servo_b print failed → reprint |
+| 6 | leg | 2/2 | black PETG | duck_leg | 24 min | sliced | |
 | 7 | hip_l | 1/2 | black PETG | duck_hip_l | 37 min | sliced | same part for both hips |
 | 8 | hip_l | 2/2 | black PETG | duck_hip_l | 37 min | sliced | |
 | 9 | ankle_left | 1 | black PETG | duck_ankle_left | 63 min | sliced | |
@@ -52,11 +52,11 @@ Colour is written out in text (Jacco is colour-blind).
 |---|------|----:|--------|-----------|----------:|--------|-------|
 | 31 | jaw_soft | 1 | red TPU | | | — | designer: TPU |
 | 32 | soft_mouth_top | 1 | red TPU | | | — | designer: TPU |
-| 33 | noenoeil (eye) | 1 | yellow TPU? | | | — | **open: TPU or hard PETG?** (camera ring) |
+| 33 | noenoeil (eye) | 1 | orange TPU | | | — | Jacco 2026-12-01: TPU orange |
 | 34 | sole_left | 1 | yellow TPU | | | — | Jacco's choice (designer: hard) |
 | 35 | sole_right | 1 | yellow TPU | | | — | Jacco's choice (designer: hard) |
 
-**Progress:** 0/35 done · black 0/15 (2 to check) · white 0/15 · TPU 0/5.
+**Progress:** 0/35 done · black 0/15 · white 0/15 · TPU 0/5.
 Next: bed levelling → test piece **yaw2roll** (black PETG loaded).
 
 ## Not printed (optional roller-skate variant)
@@ -65,4 +65,4 @@ Next: bed levelling → test piece **yaw2roll** (black PETG loaded).
 ## Print history
 | Date | MCP model | Result | Notes |
 |------|-----------|--------|-------|
-| 2026-11-30 | zwart_servo_b | bad | old pipeline: wrong orientation + no support (yaw2roll ×2 floating, yaw_roll_motion + neck_pitch upside down); legs to check |
+| 2026-11-30 | zwart_servo_b | bad | old pipeline: wrong orientation + no support (yaw2roll ×2 floating, yaw_roll_motion + neck_pitch upside down); nothing usable — all reprint |

@@ -96,7 +96,7 @@ def material(nm):
 def color(nm):
     s=nm.lower()
     # TPU accents in stock colours (adjustable)
-    if 'noenoeil' in s or 'eye' in s: return 'Yellow'
+    if 'noenoeil' in s or 'eye' in s: return 'Orange'   # Jacco 2026-12-01: TPU orange
     if 'sole' in s: return 'Yellow'
     if 'soft' in s: return 'Red'
     if 'tire' in s or 'tyre' in s: return 'Black'

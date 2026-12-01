@@ -36,8 +36,8 @@ global **`3d-print`** skill — read that too. This skill is the duck-specific l
 
 ## Material / colour scheme (Jacco's final call)
 - **TPU = accents only:** beak (soft mouth parts), eye, soles (+ skate tires, optional).
-  Designer's BOM: only jaw_soft / soft_mouth_top / tires are TPU; eye + soles TPU is Jacco's call
-  (eye = camera ring — asked whether to keep it TPU, open question).
+  Designer's BOM: only jaw_soft / soft_mouth_top / tires are TPU; eye + soles TPU is Jacco's call.
+  **Eye = TPU ORANGE** (decided 2026-12-01). Soles yellow TPU, soft beak parts red TPU.
 - **PETG = the whole rest of the duck.**
   - **PETG White** = outer shells / body / head / neck / face / jaw / feet / thighs.
     White PETG (2 rolls) was **ordered** — wait for it before printing white beds.
@@ -52,7 +52,8 @@ global **`3d-print`** skill — read that too. This skill is the duck-specific l
 - **PETG/White (15):** bottom_head_shell, face_part, foot_left, foot_right, jaw,
   left_shell, right_shell, left_upper_leg, right_upper_leg, upper_leg(+rigidity_plate×2),
   neck(+neck_2), top_head_shell, trunk_base.
-- **TPU/Yellow (3):** noenoeil (eye, ×1 confirmed), sole_left, sole_right.
+- **TPU/Orange (1):** noenoeil (eye, ×1).
+- **TPU/Yellow (2):** sole_left, sole_right.
 - **TPU/Red (2):** jaw_soft, soft_mouth_top.
 
 ⚠️ **Quantities in the 3MF ≠ assembly needs.** Some parts are placed once in the
@@ -94,7 +95,8 @@ global **`3d-print`** skill — read that too. This skill is the duck-specific l
 
 ## Status (as of 2026-12-01, after the fix)
 - Old beds `zwart_servo_a/b` were WRONG (raw/upside-down orientation, no support) — deleted.
-  `zwart_servo_b` had been printed: yaw2roll ×2, yaw_roll_motion, neck_pitch were bad; leg ×2 maybe usable.
+  `zwart_servo_b` had been printed: nothing usable.
+- Jacco prints **one part per job** now (more control); `beds/zwart_1..4` exist but aren't used.
 - **Black PETG, 15 parts, 4 beds, all sliced + wifi-safe (tree support):**
   - `zwart_1` power_support, motor_support, banana_pcb_locker — 0.24, ~3.4h, 4.6 MB
   - `zwart_2` ankle_left/right, bearing_roll ×2 — 0.24, ~2.0h, 4.6 MB
