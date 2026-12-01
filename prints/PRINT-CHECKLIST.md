@@ -60,6 +60,18 @@ Colour is written out in text (Jacco is colour-blind).
 **Progress:** 0/35 done · black 0/15 (1 printing, 14 queued) · white 0/15 · TPU 0/5.
 Next: black parts via the queue ("Bed leeg → start volgende"), one part per job.
 
+## Bearings to buy (bought parts)
+Thin-section **deep groove ball bearings**, non-standard sizes (no ISO number) → search by size.
+Take **ZZ** (metal shields, lighter running than 2RS). Counts checked against the designer's 3D model.
+
+| Size (ID × OD × W) | Qty | +spare | Where | Status |
+|---|---:|---:|---|---|
+| 16 × 22 × 4 mm | 11 | 2 | trunk 2 (hip yaw), yaw2roll 2, hip_l 2, upper legs 2, neck_pitch 1, yaw_roll_motion 2 | to buy |
+| 10 × 15 × 3 mm | 3 | 1 | ankles 2, head 1 | to buy |
+
+Not these: 6700 = 10×15×**4** (1 mm too thick), 6702 = **15**×21×4, 6703 = **17**×23×4.
+6 × 12 × 3 mm (×4) is only for the roller-skate variant → not needed.
+
 ## Not printed (optional roller-skate variant)
 `stock-white/_optioneel_rolschaats/`: combined_tire ×4 (TPU), roller_support ×2 (PETG).
 
