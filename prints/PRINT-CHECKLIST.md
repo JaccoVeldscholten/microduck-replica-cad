@@ -12,7 +12,7 @@ Colour is written out in text (Jacco is colour-blind).
 ## Black PETG (servo / mechanical brackets) — 15 parts
 | # | Part | Qty | Colour | MCP model | Time/each | Status | Notes |
 |---|------|----:|--------|-----------|----------:|--------|-------|
-| 1 | yaw2roll | 1/2 | black PETG | duck_yaw2roll | 26 min | sliced | **test piece first** (was floating before) |
+| 1 | yaw2roll | 1/2 | black PETG | duck_yaw2roll | 26 min | printing | **test piece**, started 2026-12-01 |
 | 2 | yaw2roll | 2/2 | black PETG | duck_yaw2roll | 26 min | sliced | |
 | 3 | yaw_roll_motion | 1 | black PETG | duck_yaw_roll_motion | 41 min | sliced | old one (servo_b) was upside down |
 | 4 | neck_pitch | 1 | black PETG | duck_neck_pitch | 43 min | sliced | old one (servo_b) was upside down |
@@ -57,7 +57,7 @@ Colour is written out in text (Jacco is colour-blind).
 | 35 | sole_right | 1 | yellow TPU | | | — | Jacco's choice (designer: hard) |
 
 **Progress:** 0/35 done · black 0/15 · white 0/15 · TPU 0/5.
-Next: bed levelling → test piece **yaw2roll** (black PETG loaded).
+Next: inspect test piece **yaw2roll** (printing, black PETG loaded).
 
 ## Not printed (optional roller-skate variant)
 `stock-white/_optioneel_rolschaats/`: combined_tire ×4 (TPU), roller_support ×2 (PETG).
@@ -66,3 +66,4 @@ Next: bed levelling → test piece **yaw2roll** (black PETG loaded).
 | Date | MCP model | Result | Notes |
 |------|-----------|--------|-------|
 | 2026-11-30 | zwart_servo_b | bad | old pipeline: wrong orientation + no support (yaw2roll ×2 floating, yaw_roll_motion + neck_pitch upside down); nothing usable — all reprint |
+| 2026-12-01 | duck_yaw2roll | printing | test piece: designer orientation + tree support |
