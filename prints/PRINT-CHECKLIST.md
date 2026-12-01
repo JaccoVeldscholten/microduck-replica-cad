@@ -60,6 +60,24 @@ Colour is written out in text (Jacco is colour-blind).
 **Progress:** 2/35 done · black 2/15 (1 printing, 12 queued) · white 0/15 · TPU 0/5.
 Next: black parts via the queue ("Bed leeg → start volgende"), one part per job.
 
+## White PETG plan (visible parts → `mooi=true`)
+Tested slices 2026-12-01 (4 walls, 15 % infill, `slice_model(..., mooi=true)`: outer wall 20 mm/s, ironing on top layer, monotonic top skin, seam in inner corners). Wifi limit ≈ 5 MB.
+
+| Part | Layer | Time | G-code | Route |
+|---|---|---|---|---|
+| left_shell / right_shell | 0.12 | 2.6 h each | 4.3 MB | wifi |
+| face_part | 0.12 | 1.5 h | 2.0 MB | wifi |
+| jaw | 0.12 | 2.6 h | 3.2 MB | wifi |
+| left_upper_leg / right_upper_leg | 0.12 | 1.2 h each | 1.0 MB | wifi |
+| upper_leg_rigidity_plate ×2 | 0.12 | 26 min each | 0.7 MB | wifi |
+| neck / neck_2 | 0.12 | 6 min each | 0.1 MB | wifi |
+| trunk_base | 0.12 | 20 min | 0.3 MB | wifi |
+| foot_left / foot_right | 0.16 | 2.7 h each | 3.8 MB | wifi (0.12 = 5.1 MB, too big) |
+| bottom_head_shell | 0.16 | 5 h | 5.8 MB | **USB stick** (or 0.2 = 4.7 MB via wifi) |
+| top_head_shell | 0.16 | 6 h | 10.5 MB | **USB stick** (0.2 is still 8.4 MB) |
+
+Head shells are tall (116 mm) with a busy cross-section → big G-code whatever the settings; ironing/walls barely matter. Upright head shells: add a brim.
+
 ## Bearings to buy (bought parts)
 Thin-section **deep groove ball bearings**, non-standard sizes (no ISO number) → search by size.
 Take **ZZ** (metal shields, lighter running than 2RS). Counts checked against the designer's 3D model.

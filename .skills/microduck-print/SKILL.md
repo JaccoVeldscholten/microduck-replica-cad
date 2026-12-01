@@ -92,6 +92,10 @@ global **`3d-print`** skill — read that too. This skill is the duck-specific l
    `bed_is_leeg=true` **after Jacco confirms the bed is empty** in chat. Next queued
    job starts via the HA "Bed leeg → start volgende" push or `wachtrij_volgende_starten`.
 
+## White = visible parts
+Slice white PETG with `slice_model(..., mooi=true)` (slow outer wall, top ironing, monotonic). Per-part layer
+height + wifi/USB route: table "White PETG plan" in `prints/PRINT-CHECKLIST.md`. Head shells exceed wifi → USB stick.
+
 ## Print gotchas
 - **"offline" mid-print is almost always only the wifi** (printer on UniFi `Veldspin` 2.4 GHz via the Dream
   Router, ~-77 dBm, NOT on the Deco). The print keeps going. Don't requeue or tell Jacco it stopped: check UniFi
