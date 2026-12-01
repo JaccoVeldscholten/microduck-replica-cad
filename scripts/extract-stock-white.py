@@ -11,6 +11,7 @@ def strip_cjk_name(nm):
     for cjk,en in CJK_MAP.items():
         if cjk in nm: return en
     nm=re.sub(r'-(FT|F)$','',nm)           # drop Feetech suffix
+    nm=re.sub(r'(ankle_right)[^_]*1$',r'\1',nm)  # '1013ankle_right脚踝右1' -> ankle_right
     eng=re.sub(r'[一-鿿]+','',nm)
     eng=re.sub(r'[_\-]{2,}','_',eng).strip(' _-')
     return eng
@@ -89,7 +90,8 @@ def normalize(V):  # drop to bed (minZ->0), centre XY on origin
 def material(nm):
     s=nm.lower()
     # TPU accents: eye, beak (soft parts), soles
-    if any(w in s for w in ('noenoeil','eye','soft','sole')): return 'TPU'
+    # combined_tire: designer says TPU (README 2026-11-19)
+    if any(w in s for w in ('noenoeil','eye','soft','sole','tire','tyre')): return 'TPU'
     return 'PETG'
 def color(nm):
     s=nm.lower()
@@ -97,6 +99,7 @@ def color(nm):
     if 'noenoeil' in s or 'eye' in s: return 'Yellow'
     if 'sole' in s: return 'Yellow'
     if 'soft' in s: return 'Red'
+    if 'tire' in s or 'tyre' in s: return 'Black'
     # PETG: thigh shells stay white
     if 'upper_leg' in s: return 'White'
     # PETG black = servo / mechanical brackets (black in the stock build)
@@ -115,7 +118,8 @@ def write_stl(path,V,T):
                 x,y,z=V[i]; f.write(struct.pack('<3f',x,y,z))
             f.write(b'\0\0')
 
-os.system('rm -rf '+OUT)
+import shutil
+for _d in ('PETG','TPU','_optioneel_rolschaats'): shutil.rmtree(os.path.join(OUT,_d),ignore_errors=True)
 used={}; rows=[]
 for K,name in names.items():
     if K not in obj_meshes: continue
@@ -125,11 +129,18 @@ for K,name in names.items():
     V=[];T=[];off=0
     for v,t in obj_meshes[K]:
         V+=v; T+=[(a+off,b+off,c+off) for a,b,c in t]; off+=len(v)
-    # pick the flatter orientation: raw mesh vs 3MF plate transform
-    cands=[V]
-    if K in build_tf: cands.append(apply_tf(V,build_tf[K]))
-    V=normalize(min(cands,key=zheight))
-    d=os.path.join(OUT,mat,col); os.makedirs(d,exist_ok=True)
+    # ALWAYS the designer's print orientation from the 3MF plate (never the raw CAD pose:
+    # 'flattest' put parts on an edge/upside down -> floating parts). Supports are required
+    # (designer: tree supports, 30deg threshold) -> slice with support=True.
+    if K in build_tf:
+        m=build_tf[K]; V=apply_tf(V,m)
+        det=m[0]*(m[4]*m[8]-m[5]*m[7])-m[3]*(m[1]*m[8]-m[2]*m[7])+m[6]*(m[1]*m[5]-m[2]*m[4])
+        if det<0: T=[(a,c,b) for a,b,c in T]
+    V=normalize(V)
+    sub=OUT
+    if eng in ('combined_tire','roller_support'):      # rolschaats-variant, optioneel
+        sub=os.path.join(OUT,'_optioneel_rolschaats')
+    d=os.path.join(sub,mat,col); os.makedirs(d,exist_ok=True)
     key=(mat,col,eng); used[key]=used.get(key,0)+1
     fn=eng if used[key]==1 else '%s_%d'%(eng,used[key])
     write_stl(os.path.join(d,fn+'.stl'),V,T)
