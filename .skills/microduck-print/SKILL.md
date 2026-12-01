@@ -74,7 +74,9 @@ global **`3d-print`** skill — read that too. This skill is the duck-specific l
 4. **Upload to MCP:** `stl_van_url("<name>", "https://raw.githubusercontent.com/JaccoVeldscholten/microduck-replica-cad/master/beds/<name>.stl")`
    — check the render (all parts flat, no overlap, past op bed).
 5. **Slice:** `slice_model("<name>", extruder=1, wanden=4, infill=20, laaghoogte=0.2, snel=true)`.
-   **ALWAYS `support=true`** (default `support_type='boom'` = tree, `support_hoek=60`) — the designer's
+   **Support only where needed** (2026-12-01 yaw2roll test: support was unnecessary). Measure real
+   overhang regions (down-facing >60° from vertical, connected area > ~50 mm²); none → `support=false`
+   (yaw2roll, banana_pcb_locker, bearing_roll). Otherwise `support=true` (default `support_type='boom'` = tree, `support_hoek=60`) — the designer's
    3MF has tree supports ON, threshold 30°; the designer orientations have real overhangs.
    4 walls, 20% infill, 0.2mm (0.24 if >5 MB), brim only if a part lifts. Verify `nozzle_klopt=true`, `binnen_bed=true`, `duur_min`.
 6. **Wifi size rule (critical — weak −76 dBm wifi):** if `te_groot_voor_wifi=true`
