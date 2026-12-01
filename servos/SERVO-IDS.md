@@ -16,7 +16,7 @@ Alle joints af-fabriek: `zero_raw=2048`, `direction=-1`, nog **niet** per stuk g
 
 | ID | Joint | Bank | Status | Pen-label | Firmware | Notes |
 |----|-------|------|--------|-----------|----------|-------|
-| 10 | right_hip_yaw   | R-been | — | | | |
+| 10 | right_hip_yaw   | R-been | gezet 2026-12-01, getest | 10 | 10.31 | beweegt ok, ~4,4 V (USB) |
 | 11 | right_hip_roll  | R-been | — | | | |
 | 12 | right_hip_pitch | R-been | — | | | |
 | 13 | right_knee      | R-been | — | | | |
@@ -32,7 +32,7 @@ Alle joints af-fabriek: `zero_raw=2048`, `direction=-1`, nog **niet** per stuk g
 | 33 | head_roll       | kop/nek | — | | | |
 | 34 | mouth           | kop/nek | — | | | |
 
-**Nog niet toegewezen / op de bank:** 1 servo staat nu op **ID 1** (firmware 10.31, ~4,4 V getest, beweegt). Wacht op joint-toewijzing.
+**Voortgang:** 1/15 gezet (ID 10). Volgende in oplopende volgorde: **ID 11** (right_hip_roll).
 
 ## Hoe programmeren
 ```
