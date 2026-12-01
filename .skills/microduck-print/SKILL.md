@@ -96,6 +96,11 @@ global **`3d-print`** skill — read that too. This skill is the duck-specific l
 Slice white PETG with `slice_model(..., mooi=true)` (slow outer wall, top ironing, monotonic). Per-part layer
 height + wifi/USB route: table "White PETG plan" in `prints/PRINT-CHECKLIST.md`. Head shells exceed wifi → USB stick.
 
+## Support rule (Jacco)
+No support in round holes/short bridges. When support is needed: `support_type="normaal"`, **never tree**. Doubtful
+parts: let Jacco judge on the review page (3D, overhangs numbered) — decisions table in PRINT-CHECKLIST.md.
+Some designer orientations are tilted (power_support, foot_left, jaw: ~0 mm² on the bed) → reorient, see `prints/oriented/`.
+
 ## Print gotchas
 - **"offline" mid-print is almost always only the wifi** (printer on UniFi `Veldspin` 2.4 GHz via the Dream
   Router, ~-77 dBm, NOT on the Deco). The print keeps going. Don't requeue or tell Jacco it stopped: check UniFi

@@ -60,6 +60,20 @@ Colour is written out in text (Jacco is colour-blind).
 **Progress:** 3/35 done · black 3/15 (1 printing, 11 queued) · white 0/15 · TPU 0/5.
 Next: black parts via the queue ("Bed leeg → start volgende"), one part per job.
 
+## Support decisions (Jacco, 2026-12-01, via review page)
+Review page: https://claude.ai/artifact/YLzCJ6LbPDJEFLSaAdbR27 · support type = **normaal (blocks), never tree**.
+
+| Part | Orientation | Support | Time |
+|---|---|---|---|
+| hip_l ×2 | tipped 90° (`prints/oriented/hip_l.stl`) | none (only holes left) | 27 min |
+| neck_pitch | tipped 90°, U open upward (`prints/oriented/neck_pitch.stl`) | none | 26 min |
+| power_support | lying, visible side up (`prints/oriented/power_support.stl`) | normaal + brim (plate is 8 mm above bed) | 1.6 h |
+| ankle_left / ankle_right | designer | normaal | ~65 min each |
+| leg ×2 | designer | normaal | 24 min |
+| motor_support | designer | normaal | 72 min |
+| yaw_roll_motion | designer | normaal (reprint queued) | 38 min |
+| yaw2roll, bearing_roll, banana_pcb_locker | designer | none | |
+
 ## White PETG plan (visible parts → `mooi=true`)
 Tested slices 2026-12-01 (4 walls, 15 % infill, `slice_model(..., mooi=true)`: outer wall 20 mm/s, ironing on top layer, monotonic top skin, seam in inner corners). Wifi limit ≈ 5 MB.
 
