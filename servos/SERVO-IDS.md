@@ -20,7 +20,7 @@ per-unit calibrated.
 |----|-------|------|--------|-----|----------|-------|
 | 10 | right_hip_yaw   | R leg | set 2026-12-01, tested | 10 | 10.31 | moves ok, ~4.4 V (USB) |
 | 11 | right_hip_roll  | R leg | set 2026-12-01, tested | 11 | 10.31 | moves ok |
-| 12 | right_hip_pitch | R leg | — | | | |
+| 12 | right_hip_pitch | R leg | set 2026-12-01, tested | 12 | 10.31 | moves ok |
 | 13 | right_knee      | R leg | — | | | |
 | 14 | right_ankle     | R leg | — | | | |
 | 20 | left_hip_yaw    | L leg | — | | | |
@@ -34,7 +34,7 @@ per-unit calibrated.
 | 33 | head_roll       | head/neck | — | | | |
 | 34 | mouth           | head/neck | — | | | |
 
-**Progress:** 2/15 set (ID 10, 11). Next in ascending order: **ID 12** (right_hip_pitch).
+**Progress:** 3/15 set (ID 10-12). Next: **ID 13** (right_knee).
 
 ## How to program
 ```
