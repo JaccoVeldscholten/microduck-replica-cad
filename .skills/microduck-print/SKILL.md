@@ -19,18 +19,25 @@ on colour in images). The printer hardware + MCP + wifi quirks live in the
 global **`3d-print`** skill — read that too. This skill is the duck-specific layer.
 
 ## Where everything is
+- **Print checklist (keep it updated!):** `prints/PRINT-CHECKLIST.md` — every part, qty, colour,
+  MCP model, status, history. Update it on every slice/queue/start/done/fail and commit+push.
 - **CAD repo (public fork):** `github.com/JaccoVeldscholten/microduck-replica-cad`
   (upstream `fanhao375/microduck-replica-cad`). Local: `~/microduck-replica-cad/`.
   Public ⇒ `raw.githubusercontent.com/.../master/<path>` URLs are fetchable by the MCP.
 - **Source CAD:** Bambu-Studio **3MF** files under `打印/` (print) and `组件图/`
   (component drawings); assembly manual `安装说明书/`; `BOM/`.
 - **Generated part library:** `stock-white/<MATERIAL>/<COLOUR>/<part>.stl` — centred
-  on origin, minZ→0, flattest-of-two orientation. This is the printable output.
+  on origin, minZ→0, **always the designer's plate orientation from the 3MF build transform**.
+  ⚠️ Never re-orient ("flattest", raw CAD pose): on 2026-12-01 we found 20 of 41 parts lying on an
+  edge / upside down that way → floating parts. Skate parts (combined_tire ×4 TPU, roller_support ×2)
+  go to `stock-white/_optioneel_rolschaats/` — Jacco doesn't want them for now.
 - **Packed beds:** `beds/<name>.stl` (combined multi-part plates, origin-centred).
 - **Scripts:** `scripts/extract-stock-white.py`, `scripts/pack-bed.py`.
 
 ## Material / colour scheme (Jacco's final call)
-- **TPU = accents only:** beak (soft mouth parts), eye, soles.
+- **TPU = accents only:** beak (soft mouth parts), eye, soles (+ skate tires, optional).
+  Designer's BOM: only jaw_soft / soft_mouth_top / tires are TPU; eye + soles TPU is Jacco's call
+  (eye = camera ring — asked whether to keep it TPU, open question).
 - **PETG = the whole rest of the duck.**
   - **PETG White** = outer shells / body / head / neck / face / jaw / feet / thighs.
     White PETG (2 rolls) was **ordered** — wait for it before printing white beds.
@@ -66,8 +73,9 @@ global **`3d-print`** skill — read that too. This skill is the duck-specific l
 4. **Upload to MCP:** `stl_van_url("<name>", "https://raw.githubusercontent.com/JaccoVeldscholten/microduck-replica-cad/master/beds/<name>.stl")`
    — check the render (all parts flat, no overlap, past op bed).
 5. **Slice:** `slice_model("<name>", extruder=1, wanden=4, infill=20, laaghoogte=0.2, snel=true)`.
-   StudioPieters settings for this duck: **4 walls, ~13-20% infill, 0.2mm, no supports,
-   brim only if a part lifts.** Verify `nozzle_klopt=true`, `binnen_bed=true`, `duur_min`.
+   **ALWAYS `support=true`** (default `support_type='boom'` = tree, `support_hoek=60`) — the designer's
+   3MF has tree supports ON, threshold 30°; the designer orientations have real overhangs.
+   4 walls, 20% infill, 0.2mm (0.24 if >5 MB), brim only if a part lifts. Verify `nozzle_klopt=true`, `binnen_bed=true`, `duur_min`.
 6. **Wifi size rule (critical — weak −76 dBm wifi):** if `te_groot_voor_wifi=true`
    (gcode > ~6 MB), it **won't upload**. Fix: re-slice `laaghoogte=0.28` (≈ −30%),
    or **split the bed** (step 2) into smaller plates. Confirm `bestand_kb < ~6000`.
@@ -84,14 +92,14 @@ global **`3d-print`** skill — read that too. This skill is the duck-specific l
 - STL must be **centred on origin** (the pack/extract scripts already do this).
 - `snel=true` → faster walls; first layer stays slow. COMPACT gcode is always on.
 
-## Status (as of 2026-12-01)
-- **Black servo brackets split into 2 beds, both sliced & wifi-safe:**
-  - `zwart_servo_b` — 6 parts (yaw_roll_motion, yaw2roll×2, leg×2, neck_pitch),
-    ~2.2h, 4.3 MB → **PRINTING** (first real duck print).
-  - `zwart_servo_a` — 7 parts (motor_support, power_support, ankle_left/right,
-    hip_l×2, banana_pcb_locker), 0.28mm, ~3.2h, 4.5 MB → **in wachtrij #1**.
-  - (The 8 roller/tire parts — bearing_roll×2, roller_support×2, combined_tire×4 —
-    are NOT on these beds yet; pack them next for black.)
-- **TODO next:** white PETG beds (shells/body/head — 15 parts) once white PETG arrives;
-  TPU accent plates (eye yellow, beak red, soles yellow) with coloured TPU; the roller
-  black bed; and the quantity cross-check vs the assembly manual.
+## Status (as of 2026-12-01, after the fix)
+- Old beds `zwart_servo_a/b` were WRONG (raw/upside-down orientation, no support) — deleted.
+  `zwart_servo_b` had been printed: yaw2roll ×2, yaw_roll_motion, neck_pitch were bad; leg ×2 maybe usable.
+- **Black PETG, 15 parts, 4 beds, all sliced + wifi-safe (tree support):**
+  - `zwart_1` power_support, motor_support, banana_pcb_locker — 0.24, ~3.4h, 4.6 MB
+  - `zwart_2` ankle_left/right, bearing_roll ×2 — 0.24, ~2.0h, 4.6 MB
+  - `zwart_3` hip_l ×2, leg, neck_pitch — 0.2, ~2.5h, 5.0 MB
+  - `zwart_4` yaw_roll_motion, yaw2roll ×2, leg_2 — 0.2, ~2.0h, 3.6 MB
+  - `proef_yaw2roll` test piece — 26 min, 0.76 MB
+- **TODO:** white PETG beds (15 parts; head shells stand ~116 mm upright → brim), TPU beds.
+- bearing_roll = hip-roll bearing seat → part of the walking duck (not skate).
