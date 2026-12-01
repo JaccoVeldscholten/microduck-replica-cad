@@ -1,0 +1,97 @@
+---
+name: microduck-print
+description: >
+  3D-print Jacco's Microduck robot parts on his Snapmaker A250. Covers the CAD
+  repo (fanhao375 fork), the Bambu-3MF → per-part STL extraction, the
+  material/colour scheme (TPU accents + PETG black brackets + PETG white
+  shells), bed-packing into ≤16h plates, and slicing/queueing via the
+  snapmaker-printer MCP. Use when Jacco mentions printing the microduck / duck
+  parts, the servo brackets, the shells/body, the eye/beak/soles, the bed
+  plates (zwart_servo_a/b, …), or wants more duck parts sliced/queued/started.
+  Pairs with the global `3d-print` skill (printer hardware + MCP) and the
+  `microduck-zero3w` skill (the robot's software/overlay).
+---
+
+# Microduck 3D printing
+
+Speak **Dutch** with Jacco, keep it **short**, he's **colour-blind** (don't lean
+on colour in images). The printer hardware + MCP + wifi quirks live in the
+global **`3d-print`** skill — read that too. This skill is the duck-specific layer.
+
+## Where everything is
+- **CAD repo (public fork):** `github.com/JaccoVeldscholten/microduck-replica-cad`
+  (upstream `fanhao375/microduck-replica-cad`). Local: `~/microduck-replica-cad/`.
+  Public ⇒ `raw.githubusercontent.com/.../master/<path>` URLs are fetchable by the MCP.
+- **Source CAD:** Bambu-Studio **3MF** files under `打印/` (print) and `组件图/`
+  (component drawings); assembly manual `安装说明书/`; `BOM/`.
+- **Generated part library:** `stock-white/<MATERIAL>/<COLOUR>/<part>.stl` — centred
+  on origin, minZ→0, flattest-of-two orientation. This is the printable output.
+- **Packed beds:** `beds/<name>.stl` (combined multi-part plates, origin-centred).
+- **Scripts:** `scripts/extract-stock-white.py`, `scripts/pack-bed.py`.
+
+## Material / colour scheme (Jacco's final call)
+- **TPU = accents only:** beak (soft mouth parts), eye, soles.
+- **PETG = the whole rest of the duck.**
+  - **PETG White** = outer shells / body / head / neck / face / jaw / feet / thighs.
+    White PETG (2 rolls) was **ordered** — wait for it before printing white beds.
+  - **PETG Black** = servo / mechanical brackets. **Black PETG is loaded on nozzle 1
+    right now** — don't waste it on non-black parts (the eye is yellow, etc.).
+- Nozzle 1 = T0 = PETG 235/65. Nozzle 2 = T1 = PLA. All duck PETG prints on **extruder 1**.
+
+## Current library (regenerate with extract script)
+- **PETG/Black (21):** ankle_left, ankle_right1, banana_pcb_locker_PCB, bearing_roll(×2),
+  combined_tire(×4), hip_l(×2), leg(×2), motor_support, neck_pitch, power_support,
+  roller_support(×2), yaw2roll(×2), yaw_roll_motion.
+- **PETG/White (15):** bottom_head_shell, face_part, foot_left, foot_right, jaw,
+  left_shell, right_shell, left_upper_leg, right_upper_leg, upper_leg(+rigidity_plate×2),
+  neck(+neck_2), top_head_shell, trunk_base.
+- **TPU/Yellow (3):** noenoeil (eye, ×1 confirmed), sole_left, sole_right.
+- **TPU/Red (2):** jaw_soft, soft_mouth_top.
+
+⚠️ **Quantities in the 3MF ≠ assembly needs.** Some parts are placed once in the
+3MF but needed ×2 (mirror L/R). **Cross-check against the assembly manual
+`安装说明书/` before printing a full set.** Eye is ×1 (central camera ring).
+
+## Pipeline (how to make + print a bed)
+1. **(Re)extract parts** from the unzipped 3MF (only if the library is missing/stale):
+   `python3 -I scripts/extract-stock-white.py <unzipped-3mf-dir> ~/microduck-replica-cad/stock-white`
+   — ⚠️ it **`rm -rf`s the output dir first**, so restore `stock-white/README.md`
+   and `stock-white/_plate-previews/` afterwards (they're tracked in git — `git checkout` them).
+   Material/colour logic is in the script's `material()`/`color()` functions.
+2. **Pack a bed** (shelf bin-packer, BED 230×250, 6mm gap, 8mm margin):
+   `python3 -I scripts/pack-bed.py beds/<name> stock-white/PETG/Black/a.stl stock-white/PETG/Black/b.stl ...`
+   — pass each STL as a **separate arg** (not one quoted string). It auto-splits onto
+   `<name>_1.stl`, `<name>_2.stl`… if parts overflow one bed. Footprint is printed.
+3. **Commit + push** the bed STL (so the MCP can fetch it by raw URL).
+4. **Upload to MCP:** `stl_van_url("<name>", "https://raw.githubusercontent.com/JaccoVeldscholten/microduck-replica-cad/master/beds/<name>.stl")`
+   — check the render (all parts flat, no overlap, past op bed).
+5. **Slice:** `slice_model("<name>", extruder=1, wanden=4, infill=20, laaghoogte=0.2, snel=true)`.
+   StudioPieters settings for this duck: **4 walls, ~13-20% infill, 0.2mm, no supports,
+   brim only if a part lifts.** Verify `nozzle_klopt=true`, `binnen_bed=true`, `duur_min`.
+6. **Wifi size rule (critical — weak −76 dBm wifi):** if `te_groot_voor_wifi=true`
+   (gcode > ~6 MB), it **won't upload**. Fix: re-slice `laaghoogte=0.28` (≈ −30%),
+   or **split the bed** (step 2) into smaller plates. Confirm `bestand_kb < ~6000`.
+7. **≤16h target per job** — Jacco wants each plate under ~16h; split big ones.
+8. **Queue** (`wachtrij_toevoegen`) or **start** (`print_starten`). Only set
+   `bed_is_leeg=true` **after Jacco confirms the bed is empty** in chat. Next queued
+   job starts via the HA "Bed leeg → start volgende" push or `wachtrij_volgende_starten`.
+
+## Print gotchas
+- Wifi **drops mid-call** ("No route to host" / timeout / Cloudflare 502). Don't give
+  up — a 502 often means the NAS container is **busy uploading** (good sign). Wait
+  ~70s, then `printer_status()` to see if it went RUNNING. Retry starts.
+- The slicer doesn't know filament **colour** — Jacco loads the colour by hand.
+- STL must be **centred on origin** (the pack/extract scripts already do this).
+- `snel=true` → faster walls; first layer stays slow. COMPACT gcode is always on.
+
+## Status (as of 2026-12-01)
+- **Black servo brackets split into 2 beds, both sliced & wifi-safe:**
+  - `zwart_servo_b` — 6 parts (yaw_roll_motion, yaw2roll×2, leg×2, neck_pitch),
+    ~2.2h, 4.3 MB → **PRINTING** (first real duck print).
+  - `zwart_servo_a` — 7 parts (motor_support, power_support, ankle_left/right,
+    hip_l×2, banana_pcb_locker), 0.28mm, ~3.2h, 4.5 MB → **in wachtrij #1**.
+  - (The 8 roller/tire parts — bearing_roll×2, roller_support×2, combined_tire×4 —
+    are NOT on these beds yet; pack them next for black.)
+- **TODO next:** white PETG beds (shells/body/head — 15 parts) once white PETG arrives;
+  TPU accent plates (eye yellow, beak red, soles yellow) with coloured TPU; the roller
+  black bed; and the quantity cross-check vs the assembly manual.
