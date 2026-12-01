@@ -31,7 +31,7 @@ per-unit calibrated.
 | 30 | neck_pitch      | head/neck | set 2026-12-01, tested | 30 | 10.31 | moves ok |
 | 31 | head_pitch      | head/neck | set 2026-12-01, tested | 31 | 10.31 | moves ok |
 | 32 | head_yaw        | head/neck | set 2026-12-01, tested | 32 | 10.31 | moves ok |
-| 33 | head_roll       | head/neck | — | | | |
+| 33 | head_roll       | head/neck | set 2026-12-01, tested | 33 | 10.31 | moves ok |
 | 34 | mouth           | head/neck | — | | | |
 
 **Progress:** 3/15 set (ID 10-12). Next: **ID 13** (right_knee).
