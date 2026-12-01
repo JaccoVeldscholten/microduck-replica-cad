@@ -1,48 +1,52 @@
-# Microduck servo-ID mapping & programmeer-log
+# Microduck servo-ID mapping & programming log
 
-Feetech **HD-1910** bus-servo's (STS/SMS, 1 Mbaud) op de Feetech-bus, geprogrammeerd
-via een **URT-2** USB→TTL adapter (`/dev/ttyACM1` op Jacco's PC). Af-fabriek komt elk
-servo binnen op **ID 1** — we zetten ‘m om naar het joint-ID hieronder.
+Feetech **HD-1910** bus servos (STS/SMS, 1 Mbaud) on the Feetech bus, programmed
+through a **URT-2** USB→TTL adapter (`/dev/ttyACM1` on Jacco's PC). Each servo ships
+factory-default on **ID 1** — we reassign it to the joint ID below.
 
-Bron van de canonieke mapping: `microduck-replica` → `software/image/calib/hd1910-calibration.option-a.toml`
-en `radxa-cubie-a7z/control/{sync_probe,bus_monitor}.py`.
+Canonical mapping source: `microduck-replica` →
+`software/image/calib/hd1910-calibration.option-a.toml` and
+`radxa-cubie-a7z/control/{sync_probe,bus_monitor}.py`.
 
-Bank-indeling: **rechterbeen 10–14 · linkerbeen 20–24 · kop/nek 30–34** (+ device `200` = geen poot-servo).
-Alle joints af-fabriek: `zero_raw=2048`, `direction=-1`, nog **niet** per stuk gekalibreerd.
+Bank layout: **right leg 10–14 · left leg 20–24 · head/neck 30–34** (+ device `200`,
+not a leg servo). All joints factory: `zero_raw=2048`, `direction=-1`, not yet
+per-unit calibrated.
 
-## Programmeer-log
-`status`: `—` = nog te doen · `gezet YYYY-MM-DD` = ID geschreven · voeg "getest" toe na een beweeg-test.
-`pen` = wat Jacco er fysiek op schrijft (vul in als bekend).
+## Programming log
+`status`: `—` = to do · `set YYYY-MM-DD` = ID written · add "tested" after a move test.
+`pen` = the number Jacco physically writes on the servo.
 
-| ID | Joint | Bank | Status | Pen-label | Firmware | Notes |
-|----|-------|------|--------|-----------|----------|-------|
-| 10 | right_hip_yaw   | R-been | gezet 2026-12-01, getest | 10 | 10.31 | beweegt ok, ~4,4 V (USB) |
-| 11 | right_hip_roll  | R-been | — | | | |
-| 12 | right_hip_pitch | R-been | — | | | |
-| 13 | right_knee      | R-been | — | | | |
-| 14 | right_ankle     | R-been | — | | | |
-| 20 | left_hip_yaw    | L-been | — | | | |
-| 21 | left_hip_roll   | L-been | — | | | |
-| 22 | left_hip_pitch  | L-been | — | | | |
-| 23 | left_knee       | L-been | — | | | |
-| 24 | left_ankle      | L-been | — | | | |
-| 30 | neck_pitch      | kop/nek | — | | | |
-| 31 | head_pitch      | kop/nek | — | | | |
-| 32 | head_yaw        | kop/nek | — | | | |
-| 33 | head_roll       | kop/nek | — | | | |
-| 34 | mouth           | kop/nek | — | | | |
+| ID | Joint | Bank | Status | Pen | Firmware | Notes |
+|----|-------|------|--------|-----|----------|-------|
+| 10 | right_hip_yaw   | R leg | set 2026-12-01, tested | 10 | 10.31 | moves ok, ~4.4 V (USB) |
+| 11 | right_hip_roll  | R leg | — | | | |
+| 12 | right_hip_pitch | R leg | — | | | |
+| 13 | right_knee      | R leg | — | | | |
+| 14 | right_ankle     | R leg | — | | | |
+| 20 | left_hip_yaw    | L leg | — | | | |
+| 21 | left_hip_roll   | L leg | — | | | |
+| 22 | left_hip_pitch  | L leg | — | | | |
+| 23 | left_knee       | L leg | — | | | |
+| 24 | left_ankle      | L leg | — | | | |
+| 30 | neck_pitch      | head/neck | — | | | |
+| 31 | head_pitch      | head/neck | — | | | |
+| 32 | head_yaw        | head/neck | — | | | |
+| 33 | head_roll       | head/neck | — | | | |
+| 34 | mouth           | head/neck | — | | | |
 
-**Voortgang:** 1/15 gezet (ID 10). Volgende in oplopende volgorde: **ID 11** (right_hip_roll).
+**Progress:** 1/15 set (ID 10). Next in ascending order: **ID 11** (right_hip_roll).
 
-## Hoe programmeren
+## How to program
 ```
-python3 -I servos/set-servo-id.py --to <ID>        # verwacht 1 servo op de bus (de nieuwe, ID 1)
-python3 -I servos/set-servo-id.py --from 1 --to 14 # expliciet
-python3 -I servos/set-servo-id.py --scan           # alleen scannen, niks schrijven
-python3 -I servos/set-servo-id.py --to 14 --test   # na het zetten een zachte beweeg-test
+python3 -I servos/set-servo-id.py --scan           # read-only: list IDs + health
+python3 -I servos/set-servo-id.py --to <ID>        # expects 1 servo on the bus (the new one, ID 1)
+python3 -I servos/set-servo-id.py --from 1 --to 14 # explicit
+python3 -I servos/set-servo-id.py --to 14 --test   # write, then a gentle move test
 ```
-- **Eén servo tegelijk** aansluiten tijdens het ID-zetten (anders wissel je het verkeerde servo of krijg je ID-botsing).
-- Het script weigert te schrijven als er ≠1 servo reageert.
-- Procedure in de driver: unlock (reg 55=0) → ID naar reg 5 → lock (reg 55=1) → ping-verificatie.
+- Connect **one servo at a time** while writing an ID (otherwise you change the wrong
+  servo or cause an ID collision).
+- The tool refuses to write unless exactly one servo responds.
+- Driver procedure: unlock (reg 55=0) → ID to reg 5 → lock (reg 55=1) → ping verify.
 
-Na het zetten: werk de regel in de tabel bij (`status`, `pen`, `firmware`, `notes`).
+After writing, update that servo's row (`status`, `pen`, `firmware`, `notes`), then
+commit + push.
