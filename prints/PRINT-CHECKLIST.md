@@ -13,7 +13,7 @@ Colour is written out in text (Jacco is colour-blind).
 ## Black PETG (servo / mechanical brackets) — 15 parts
 | # | Part | Qty | Colour | MCP model | Time/each | Status | Notes |
 |---|------|----:|--------|-----------|----------:|--------|-------|
-| 1 | yaw2roll | 1/2 | black PETG | duck_yaw2roll | 17 min | queued #15 | reprint without support (prettier); first test piece (with support) = spare |
+| 1 | yaw2roll | 1/2 | black PETG | duck_yaw2roll | 17 min | queued (next) | reprint without support (prettier); first test piece (with support) = spare |
 | 2 | yaw2roll | 2/2 | black PETG | duck_yaw2roll | 17 min | printing | no support (only tiny overhangs) |
 | 3 | yaw_roll_motion | 1 | black PETG | duck_yaw_roll_motion | 41 min | queued #2 | old one (servo_b) was upside down |
 | 4 | neck_pitch | 1 | black PETG | duck_neck_pitch | 43 min | queued #3 | old one (servo_b) was upside down |
