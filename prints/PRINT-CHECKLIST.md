@@ -21,10 +21,10 @@ Colour is written out in text (Jacco is colour-blind).
 | 6 | leg | 2/2 | black PETG | duck_leg | 24 min | done 2026-12-01 | |
 | 7 | hip_l | 1/2 | black PETG | duck_hip_l | 37 min | ✅ done (bed zwart_vrij) | same part for both hips |
 | 8 | hip_l | 2/2 | black PETG | duck_hip_l | 37 min | ✅ done (bed zwart_vrij) | |
-| 9 | ankle_left | 1 | black PETG | duck_ankle_left | 63 min | queued #8 | |
-| 10 | ankle_right | 1 | black PETG | duck_ankle_right | 63 min | queued #9 | |
-| 11 | motor_support | 1 | black PETG | duck_motor_support | 75 min | queued #10 | |
-| 12 | power_support | 1 | black PETG | duck_power_support | 2h35 | queued #11 | with brim (tall, small footprint) |
+| 9 | ankle_left | 1 | black PETG | duck_ankle_left | 63 min | printing (bed zwart_sup1) | |
+| 10 | ankle_right | 1 | black PETG | duck_ankle_right | 63 min | queued (bed zwart_sup2) | |
+| 11 | motor_support | 1 | black PETG | duck_motor_support | 75 min | printing (bed zwart_sup1) | |
+| 12 | power_support | 1 | black PETG | duck_power_support | 2h35 | queued (bed zwart_sup2) | with brim (tall, small footprint) |
 | 13 | banana_pcb_locker | 1 | black PETG | duck_banana_pcb_locker | 3 min | ✅ done (bed zwart_vrij) | no support |
 | 14 | bearing_roll | 1/2 | black PETG | duck_bearing_roll | 6 min | ✅ done (bed zwart_vrij) | hip-roll bearing seat; no support; designer suggests aluminium |
 | 15 | bearing_roll | 2/2 | black PETG | duck_bearing_roll | 6 min | ✅ done (bed zwart_vrij) | |
