@@ -7,26 +7,27 @@ STLs: `stock-white/<material>/<colour>/<part>.stl`. Printer-MCP model name = `du
 
 `status`: `—` = to do · `sliced` = G-code ready on the MCP · `queued` · `printing` ·
 `done YYYY-MM-DD` · `failed YYYY-MM-DD (reason)` · `check` = printed earlier, needs inspection.
+Support rule: only where there is a real overhang (> ~50 mm² region) — yaw2roll, banana_pcb_locker and bearing_roll print without.
 Colour is written out in text (Jacco is colour-blind).
 
 ## Black PETG (servo / mechanical brackets) — 15 parts
 | # | Part | Qty | Colour | MCP model | Time/each | Status | Notes |
 |---|------|----:|--------|-----------|----------:|--------|-------|
-| 1 | yaw2roll | 1/2 | black PETG | duck_yaw2roll | 26 min | printing | **test piece**, started 2026-12-01 |
-| 2 | yaw2roll | 2/2 | black PETG | duck_yaw2roll | 26 min | sliced | |
-| 3 | yaw_roll_motion | 1 | black PETG | duck_yaw_roll_motion | 41 min | sliced | old one (servo_b) was upside down |
-| 4 | neck_pitch | 1 | black PETG | duck_neck_pitch | 43 min | sliced | old one (servo_b) was upside down |
-| 5 | leg | 1/2 | black PETG | duck_leg | 24 min | sliced | servo_b print failed → reprint |
-| 6 | leg | 2/2 | black PETG | duck_leg | 24 min | sliced | |
-| 7 | hip_l | 1/2 | black PETG | duck_hip_l | 37 min | sliced | same part for both hips |
-| 8 | hip_l | 2/2 | black PETG | duck_hip_l | 37 min | sliced | |
-| 9 | ankle_left | 1 | black PETG | duck_ankle_left | 63 min | sliced | |
-| 10 | ankle_right | 1 | black PETG | duck_ankle_right | 63 min | sliced | |
-| 11 | motor_support | 1 | black PETG | duck_motor_support | 75 min | sliced | |
-| 12 | power_support | 1 | black PETG | duck_power_support | 2h35 | sliced | with brim (tall, small footprint) |
-| 13 | banana_pcb_locker | 1 | black PETG | duck_banana_pcb_locker | 3 min | sliced | |
-| 14 | bearing_roll | 1/2 | black PETG | duck_bearing_roll | 6 min | sliced | hip-roll bearing seat; designer suggests aluminium |
-| 15 | bearing_roll | 2/2 | black PETG | duck_bearing_roll | 6 min | sliced | |
+| 1 | yaw2roll | 1/2 | black PETG | duck_yaw2roll | 26 min | done 2026-12-01 | test piece OK (with tree support — not needed) |
+| 2 | yaw2roll | 2/2 | black PETG | duck_yaw2roll | 17 min | queued #1 | no support (only tiny overhangs) |
+| 3 | yaw_roll_motion | 1 | black PETG | duck_yaw_roll_motion | 41 min | queued #2 | old one (servo_b) was upside down |
+| 4 | neck_pitch | 1 | black PETG | duck_neck_pitch | 43 min | queued #3 | old one (servo_b) was upside down |
+| 5 | leg | 1/2 | black PETG | duck_leg | 24 min | queued #4 | servo_b print failed → reprint |
+| 6 | leg | 2/2 | black PETG | duck_leg | 24 min | queued #5 | |
+| 7 | hip_l | 1/2 | black PETG | duck_hip_l | 37 min | queued #6 | same part for both hips |
+| 8 | hip_l | 2/2 | black PETG | duck_hip_l | 37 min | queued #7 | |
+| 9 | ankle_left | 1 | black PETG | duck_ankle_left | 63 min | queued #8 | |
+| 10 | ankle_right | 1 | black PETG | duck_ankle_right | 63 min | queued #9 | |
+| 11 | motor_support | 1 | black PETG | duck_motor_support | 75 min | queued #10 | |
+| 12 | power_support | 1 | black PETG | duck_power_support | 2h35 | queued #11 | with brim (tall, small footprint) |
+| 13 | banana_pcb_locker | 1 | black PETG | duck_banana_pcb_locker | 3 min | queued #12 | no support |
+| 14 | bearing_roll | 1/2 | black PETG | duck_bearing_roll | 6 min | queued #13 | hip-roll bearing seat; no support; designer suggests aluminium |
+| 15 | bearing_roll | 2/2 | black PETG | duck_bearing_roll | 6 min | queued #14 | |
 
 ## White PETG (shells / body / head) — 15 parts
 | # | Part | Qty | Colour | MCP model | Time/each | Status | Notes |
@@ -56,8 +57,8 @@ Colour is written out in text (Jacco is colour-blind).
 | 34 | sole_left | 1 | yellow TPU | | | — | Jacco's choice (designer: hard) |
 | 35 | sole_right | 1 | yellow TPU | | | — | Jacco's choice (designer: hard) |
 
-**Progress:** 0/35 done · black 0/15 · white 0/15 · TPU 0/5.
-Next: inspect test piece **yaw2roll** (printing, black PETG loaded).
+**Progress:** 1/35 done · black 1/15 (14 queued) · white 0/15 · TPU 0/5.
+Next: black parts via the queue ("Bed leeg → start volgende"), one part per job.
 
 ## Not printed (optional roller-skate variant)
 `stock-white/_optioneel_rolschaats/`: combined_tire ×4 (TPU), roller_support ×2 (PETG).
@@ -66,4 +67,4 @@ Next: inspect test piece **yaw2roll** (printing, black PETG loaded).
 | Date | MCP model | Result | Notes |
 |------|-----------|--------|-------|
 | 2026-11-30 | zwart_servo_b | bad | old pipeline: wrong orientation + no support (yaw2roll ×2 floating, yaw_roll_motion + neck_pitch upside down); nothing usable — all reprint |
-| 2026-12-01 | duck_yaw2roll | printing | test piece: designer orientation + tree support |
+| 2026-12-01 | duck_yaw2roll | OK | test piece: designer orientation + tree support; support turned out unnecessary for this part |
