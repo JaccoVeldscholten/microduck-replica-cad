@@ -27,7 +27,7 @@ per-unit calibrated.
 | 21 | left_hip_roll   | L leg | set 2026-12-01, tested | 21 | 10.31 | moves ok |
 | 22 | left_hip_pitch  | L leg | set 2026-12-01, tested | 22 | 10.31 | moves ok |
 | 23 | left_knee       | L leg | set 2026-12-01, tested | 23 | 10.31 | moves ok |
-| 24 | left_ankle      | L leg | — | | | |
+| 24 | left_ankle      | L leg | set 2026-12-01, tested | 24 | 10.31 | moves ok |
 | 30 | neck_pitch      | head/neck | — | | | |
 | 31 | head_pitch      | head/neck | — | | | |
 | 32 | head_yaw        | head/neck | — | | | |
