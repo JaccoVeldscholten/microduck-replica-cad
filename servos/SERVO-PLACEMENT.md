@@ -10,6 +10,9 @@ is screwed to the "horn drives" part. Identical parts (yaw2roll, hip_l, leg) are
 STL left and right — the servo you put in decides which side it becomes.
 Tip: write the servo ID on the printed part with marker as soon as the servo is in.
 
+**3D-bouwhandleiding** (exploded view, stappen, klik op servo-ID): https://claude.ai/artifact/9BBM9YVAYPBxs7gy9Z86oc
+— bron in `docs/assembly/` (data gebouwd met `scripts/build-assembly-viewer.py` uit de MJCF van de ontwerper).
+
 ## Chain (top to bottom)
 ```
 trunk_base (body: trunk_base + left/right_shell + power_support + banana_pcb_locker)

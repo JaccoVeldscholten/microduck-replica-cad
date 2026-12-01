@@ -1,0 +1,464 @@
+<meta charset="utf-8">
+<title>Microduck bouwhandleiding</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday workshop: a builder's instruction booklet for one robot
+   IDEA the step-by-step assembly booklet (big step numbers, parts callouts), but the drawing is live 3D
+   PICTURE the duck itself, exploded along its joint chain, servo ID tags floating on every servo
+   COLOUR plain white bench / deep graphite at night; ink near-black; duck-beak orange as the one accent; parts in their real print colours
+   TYPE Archivo (condensed technical display) + Inter
+   LAYOUT laptop: 3D viewer fills the left, booklet panel 380px right; phone: title, viewer 58svh, panel below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15171b);--ink:light-dark(#16181c,#eceef1);--muted:light-dark(#5d636d,#a3a9b3);--line:light-dark(#e2e4e8,#2a2e35);--panel:light-dark(#f5f6f8,#1c1f24);--accent:#f07c1a;--accent-ink:light-dark(#b4540a,#ffab5e);--chip:light-dark(#ffffff,#23272d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;padding:14px max(3vw,16px,env(safe-area-inset-left,0px)) 12px;border-bottom:1px solid var(--line)}
+h1{font:800 clamp(24px,3vw,34px)/1.05 Archivo,sans-serif;letter-spacing:-.02em;margin:0}
+header p{margin:0;color:var(--muted);font-size:14px}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 390px;flex:1;min-height:0}
+.viewer{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,light-dark(#ffffff,#1d2026),light-dark(#eef0f3,#121417))}
+.viewer canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#labels{position:absolute;inset:0;pointer-events:none}
+.tag{position:absolute;transform:translate(-50%,-50%);font:700 13px/1 Archivo,sans-serif;background:var(--chip);color:var(--ink);border:1.5px solid var(--ink);border-radius:6px;padding:4px 6px;white-space:nowrap;pointer-events:auto;cursor:pointer}
+.tag.on{background:var(--accent);border-color:var(--accent);color:#16181c}
+.tag.dim{opacity:.35}
+.tag small{font:500 11px Inter,sans-serif;margin-left:5px}
+.ptag{position:absolute;transform:translate(-50%,-130%);font:600 12px/1.2 Inter,sans-serif;background:var(--ink);color:var(--bg);border-radius:5px;padding:4px 7px;white-space:nowrap}
+.ptag b{color:var(--accent)}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font:500 12px Inter,sans-serif;padding:4px 8px;border-radius:5px;white-space:nowrap;transform:translate(12px,12px)}
+.bar{position:absolute;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:color-mix(in srgb,var(--bg) 88%,transparent);border:1px solid var(--line);border-radius:10px;padding:8px 12px;backdrop-filter:blur(6px)}
+.bar label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+input[type=range]{accent-color:var(--accent);width:min(220px,40vw);height:28px}
+input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px}
+button{font:600 14px Inter,sans-serif;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:40px}
+button:hover{border-color:var(--ink)}
+button:focus-visible,.tag:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#card{position:absolute;top:12px;left:12px;max-width:min(320px,calc(100% - 24px));background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;box-shadow:0 2px 10px rgb(0 0 0/.08)}
+#card h3{margin:0 0 2px;font:700 16px/1.2 Archivo,sans-serif}
+#card .x{position:absolute;top:4px;right:4px;min-height:30px;padding:2px 9px;border:0;background:none;font-size:18px}
+#card dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:6px 0 0}#card dt{color:var(--muted)}#card dd{margin:0}
+#loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-weight:600}
+aside{border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;overflow:hidden}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.tabs button{border:0;border-radius:0;background:none;min-height:46px;color:var(--muted);border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.pane{overflow:auto;padding:16px 18px 24px;flex:1}
+.stepno{font:800 64px/0.9 Archivo,sans-serif;letter-spacing:-.03em;color:var(--accent-ink)}
+.stephead{display:flex;gap:14px;align-items:flex-end;margin-bottom:6px}
+.stephead div{padding-bottom:4px}
+.stephead small{color:var(--muted);font-weight:600}
+h2{font:700 22px/1.1 Archivo,sans-serif;margin:2px 0 0;letter-spacing:-.01em}
+.steptext{font-size:15px;margin:10px 0 12px}
+.nav{display:flex;gap:8px;margin:12px 0 16px}.nav button{flex:1}
+ul.parts{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+ul.parts li{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--chip);border:1px solid var(--line);border-radius:7px;padding:6px 8px;font-size:13px;cursor:pointer}
+ul.parts li span:last-child{color:var(--muted);white-space:nowrap}
+.sw{width:14px;height:14px;border-radius:3px;border:1px solid rgb(0 0 0/.35)}
+.sid{display:inline-block;font:700 12px Archivo,sans-serif;background:var(--ink);color:var(--bg);border-radius:4px;padding:2px 5px;margin-right:3px}
+h4{font:600 12px Inter,sans-serif;color:var(--muted);margin:18px 0 6px}
+ol.steps{margin:0;padding:0;list-style:none;display:grid;gap:2px}
+ol.steps li{display:grid;grid-template-columns:28px 1fr;gap:6px;padding:6px 8px;border-radius:6px;cursor:pointer;font-size:13px}
+ol.steps li b{font-family:Archivo,sans-serif}
+ol.steps li[aria-current=step]{background:var(--chip);box-shadow:inset 3px 0 0 var(--accent)}
+ol.steps li:hover{background:var(--chip)}
+.sgroup{margin-bottom:14px}
+.sgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.sgrid button{padding:6px 2px;min-height:52px;display:flex;flex-direction:column;align-items:center;gap:2px;font:800 18px Archivo,sans-serif}
+.sgrid button small{font:500 10px Inter,sans-serif;color:var(--muted)}
+.sgrid button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#16181c}.sgrid button[aria-pressed=true] small{color:#16181c}
+.sinfo{background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:8px}
+.sinfo h3{margin:0;font:800 26px/1 Archivo,sans-serif}
+.sinfo p{margin:6px 0 0}
+.role{display:grid;grid-template-columns:90px 1fr;gap:4px 10px;margin-top:8px;font-size:14px}.role dt{color:var(--muted)}.role dd{margin:0;font-weight:600}
+.note{font-size:12px;color:var(--muted);margin-top:18px}
+.note a{color:var(--accent-ink)}
+@media(max-width:899px){body{display:block}.app{grid-template-columns:minmax(0,1fr)}.viewer{height:58svh;min-height:340px}aside{border-left:0;border-top:1px solid var(--line)}.pane{overflow:visible}}
+@media(max-width:520px){.stepno{font-size:52px}.sgrid button{font-size:16px}#card{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+
+<header>
+  <h1>Microduck bouwhandleiding</h1>
+  <p>Welke servo waar zit, stap voor stap. Sleep om te draaien, scroll om te zoomen, klik op een onderdeel voor info.</p>
+</header>
+<div class="app">
+  <div class="viewer" id="viewer">
+    <canvas id="c" aria-label="3D-model van de Microduck"></canvas>
+    <div id="labels"></div>
+    <div id="tip" hidden></div>
+    <div id="card" hidden></div>
+    <div id="loading">3D-model laden…</div>
+    <div class="bar">
+      <label for="explode">Uit elkaar <input id="explode" type="range" min="0" max="100" value="50"></label>
+      <label for="showtags"><input id="showtags" type="checkbox" checked> Servo-ID's</label>
+      <button id="fit" type="button">Beeld passend</button>
+    </div>
+  </div>
+  <aside>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-steps" aria-selected="true" aria-controls="pane-steps">Bouwstappen</button>
+      <button role="tab" id="tab-servos" aria-selected="false" aria-controls="pane-servos">Servo's</button>
+    </div>
+    <div class="pane" id="pane-steps" role="tabpanel"></div>
+    <div class="pane" id="pane-servos" role="tabpanel" hidden></div>
+  </aside>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const KIND = {
+  zwart: {t: 'PETG zwart', c: 0x2c2f35}, wit: {t: 'PETG wit', c: 0xeeece6},
+  oranje: {t: 'TPU oranje', c: 0xf08a24}, geel: {t: 'TPU geel', c: 0xf3c632}, rood: {t: 'TPU rood', c: 0xd33a2c},
+  servo: {t: 'Servo HD-1910', c: 0x7a8089}, lager: {t: 'Lager (koopdeel)', c: 0xb8bec6},
+  elek: {t: 'Elektronica (koopdeel)', c: 0x2f7a52}, accu: {t: 'Accu (koopdeel)', c: 0x3a3f4a}, lens: {t: 'Camera (koopdeel)', c: 0x1c1d20}
+};
+const PART = {
+  trunk_base: ['trunk_base', 'wit', 'Bodem van de romp'], left_shell: ['left_shell', 'wit', 'Zijschaal romp links'],
+  right_shell: ['right_shell', 'wit', 'Zijschaal romp rechts'], power_support: ['power_support', 'zwart', 'Houder voor accu en print'],
+  banana_pcb_locker: ['banana_pcb_locker', 'zwart', 'Klemt de PCB vast'], np_f970: ['Accu NP-F', 'accu', 'NP-F accu (BOM: NP-F550)'],
+  yaw2roll: ['yaw2roll', 'zwart', 'Heup: verbindt yaw- en roll-as'], bearing_roll: ['bearing_roll', 'zwart', 'Lagerzitting heup-roll'],
+  hip_l: ['hip_l', 'zwart', 'Heupbeugel (links en rechts hetzelfde)'], upper_leg_left: ['left_upper_leg', 'wit', 'Bovenbeen links'],
+  upper_leg_right: ['right_upper_leg', 'wit', 'Bovenbeen rechts'], upper_leg_rigidity_plate: ['upper_leg_rigidity_plate', 'wit', 'Verstevigingsplaat bovenbeen'],
+  leg: ['leg', 'zwart', 'Onderbeen (links en rechts hetzelfde)'], ankle_left: ['ankle_left', 'zwart', 'Enkel links'],
+  ankle_right: ['ankle_right', 'zwart', 'Enkel rechts'], foot_left: ['foot_left', 'wit', 'Voet links'], foot_right: ['foot_right', 'wit', 'Voet rechts'],
+  sole_left: ['sole_left', 'geel', 'Zool links'], sole_right: ['sole_right', 'geel', 'Zool rechts'],
+  neck: ['neck', 'wit', 'Nekplaat (2 stuks)'], neck_pitch: ['neck_pitch', 'zwart', 'Beugel tussen nek en kop'],
+  yaw_roll_motion: ['yaw_roll_motion', 'zwart', 'Kop-draaistuk (yaw)'], motor_support: ['motor_support', 'zwart', 'Servohouder in de kop'],
+  bottom_head_shell: ['bottom_head_shell', 'wit', 'Onderkant kop'], top_head_shell: ['top_head_shell', 'wit', 'Bovenkant kop'],
+  face_part: ['face_part', 'wit', 'Gezicht'], noenoeil: ['noenoeil (oog)', 'oranje', 'Oog, ring om de camera'],
+  jaw: ['jaw', 'wit', 'Onderkaak'], jaw_soft: ['jaw_soft', 'rood', 'Zachte onderkaak'], soft_mouth_top: ['soft_mouth_top', 'rood', 'Zachte bovensnavel'],
+  xl330: ['Servo', 'servo', ''], seeed_bearing__configuration__22x16x4: ['Lager 16×22×4', 'lager', 'Kogellager'],
+  seeed_bearing__configuration_default: ['Lager 10×15×3', 'lager', 'Kogellager'],
+  pcb__raspberry_pi_zero_2_w: ['Radxa Zero 3W', 'elek', 'Computer (Pi Zero-formaat)'], elec_rpi_robot_hat_pcb: ['HAT-bord', 'elek', 'Uitbreidingsbord'],
+  speaker: ['Speaker', 'elek', '8 Ω 2 W'], lens: ['Cameralens', 'lens', 'IMX219 camera'], m12_lens_holder: ['Lenshouder M12', 'lens', 'Houder camera']
+};
+const SIDE = {yaw2roll: 'links', hip_l: 'links', upper_leg_left: 'links', leg: 'links', ankle_left: 'links',
+  bearing_roll: 'rechts', hip_l_2: 'rechts', upper_leg_right: 'rechts', leg_2: 'rechts', ankle_right: 'rechts'};
+const MAIN = {trunk_base: 'trunk_base', yaw2roll: 'yaw2roll', bearing_roll: 'yaw2roll', hip_l: 'hip_l', hip_l_2: 'hip_l',
+  upper_leg_left: 'upper_leg_left', upper_leg_right: 'upper_leg_right', leg: 'leg', leg_2: 'leg', ankle_left: 'ankle_left',
+  ankle_right: 'ankle_right', neck: 'neck', neck_pitch: 'neck_pitch', yaw_roll_motion: 'yaw_roll_motion', jaw_soft: 'motor_support'};
+const JNL = {right_hip_yaw: 'rechter heup draaien', right_hip_roll: 'rechter heup zijwaarts', right_hip_pitch: 'rechter heup voor/achter',
+  right_knee: 'rechter knie', right_ankle: 'rechter enkel', left_hip_yaw: 'linker heup draaien', left_hip_roll: 'linker heup zijwaarts',
+  left_hip_pitch: 'linker heup voor/achter', left_knee: 'linker knie', left_ankle: 'linker enkel', neck_pitch: 'nek knikken',
+  head_pitch: 'kop knikken', head_yaw: 'kop draaien', head_roll: 'kop kantelen', mouth: 'snavel open/dicht'};
+const LEGS = ['yaw2roll', 'bearing_roll'], HIPS = ['hip_l', 'hip_l_2'], UPPER = ['upper_leg_left', 'upper_leg_right'],
+  LOWER = ['leg', 'leg_2'], FEET = ['ankle_left', 'ankle_right'];
+const HEAD_IN = ['motor_support', 'xl330', 'pcb__raspberry_pi_zero_2_w', 'elec_rpi_robot_hat_pcb', 'speaker', 'lens', 'm12_lens_holder', 'seeed_bearing__configuration_default'];
+const STEPS = [
+  {t: 'Overzicht', x: 'De hele duck, zoals hij straks staat. Gebruik de schuif om hem uit elkaar te trekken. Elke servo heeft een label met zijn ID.', sel: null},
+  {t: 'Romp', x: 'Servo 20 (linker heup draaien) en 10 (rechter heup draaien) komen in trunk_base. Ze draaien straks elk een heel been om de lengteas. De accu komt op power_support; banana_pcb_locker klemt de print. De twee 16×22×4-lagers zitten bij de heupassen.', sel: [['trunk_base', ['trunk_base', 'power_support', 'banana_pcb_locker', 'np_f970', 'xl330', 'seeed_bearing__configuration__22x16x4']]]},
+  {t: 'Heupen', x: 'yaw2roll en bearing_roll vormen samen elke heup (links en rechts hetzelfde). Hier gaan servo 21 (links) en 11 (rechts) in: heup zijwaarts. De horn van servo 20 / 10 uit stap 1 schroef je aan dit stuk.', sel: LEGS.map(b => [b, '*'])},
+  {t: 'Heupbeugels', x: 'hip_l (2× hetzelfde onderdeel) hangt aan de horn van servo 21 links / 11 rechts. Er zit zelf geen servo in.', sel: HIPS.map(b => [b, '*'])},
+  {t: 'Bovenbenen', x: 'Elk bovenbeen krijgt twee servo\'s: links 22 (heup voor/achter) en 23 (knie), rechts 12 en 13. De horn van 22 / 12 gaat op hip_l. De verstevigingsplaat komt eroverheen.', sel: UPPER.map(b => [b, '*'])},
+  {t: 'Onderbenen', x: 'leg (2× hetzelfde) met servo 24 links / 14 rechts voor de enkel. Het onderbeen hangt aan de horn van de knieservo 23 / 13.', sel: LOWER.map(b => [b, '*'])},
+  {t: 'Enkels en voeten', x: 'ankle + foot + TPU-zool per kant. Ze hangen aan de horn van servo 24 links / 14 rechts.', sel: FEET.map(b => [b, '*'])},
+  {t: 'Nek', x: 'Tussen de twee nekplaatjes zitten servo 30 (nek knikken, aan de romp-kant) en 31 (kop knikken, aan de kop-kant). De horn van 30 gaat op trunk_base.', sel: [['neck', '*']]},
+  {t: 'Nekbeugel', x: 'neck_pitch komt op de horn van servo 31. Er zit geen servo in.', sel: [['neck_pitch', '*']]},
+  {t: 'Kop draaien', x: 'Servo 32 (kop draaien) komt in yaw_roll_motion. Zijn horn gaat op neck_pitch.', sel: [['yaw_roll_motion', '*']]},
+  {t: 'Binnenkant kop', x: 'In de kop zitten servo 33 (kop kantelen) en 34 (snavel), bij motor_support. De horn van 33 gaat op yaw_roll_motion. Verder: Radxa Zero 3W met HAT, camera met lenshouder en speaker.', sel: [['jaw_soft', HEAD_IN]]},
+  {t: 'Kop dicht', x: 'Onder- en bovenkant van de kop, het gezicht en het oog (TPU oranje). De onderkaak (jaw) komt op de horn van servo 34, met de zachte TPU-delen eraan.', sel: [['jaw_soft', ['bottom_head_shell', 'top_head_shell', 'face_part', 'noenoeil', 'jaw', 'jaw_soft', 'soft_mouth_top']]]},
+  {t: 'Romp dicht', x: 'De twee zijschalen sluiten de romp. Klaar!', sel: [['trunk_base', ['left_shell', 'right_shell']]]}
+];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const viewer = $('viewer'), canvas = $('c'), labels = $('labels');
+let M, meshes = [], step = 0, mode = 'steps', selServo = null, selPart = null, explode = .5, ex = .5;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, 1, 1, 5000);
+camera.position.set(320, 200, 360);
+const controls = new THREE.OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.dampingFactor = .12;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f99, .75));
+const sun = new THREE.DirectionalLight(0xffffff, .75); sun.position.set(1, 2, 1.4); scene.add(sun);
+const fill = new THREE.DirectionalLight(0xffffff, .3); fill.position.set(-1.5, .4, -1); scene.add(fill);
+const root = new THREE.Group(); root.rotation.x = -Math.PI / 2; scene.add(root);
+const ghostMat = new THREE.MeshBasicMaterial({color: 0x9aa1ab, transparent: true, opacity: .07, depthWrite: false});
+
+function resize() {
+  const w = viewer.clientWidth, h = viewer.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+const ro = new ResizeObserver(resize); ro.observe(viewer);
+
+function info(p) {
+  const d = PART[p.mesh] || [p.mesh, 'elek', ''];
+  return {name: d[0], kind: KIND[d[1]], desc: d[2], side: SIDE[p.body]};
+}
+function partName(p) {
+  if (p.servo) return 'Servo ' + p.servo;
+  const i = info(p); return i.name + (i.side ? ' (' + i.side + ')' : '');
+}
+
+async function load() {
+  const [mj, bin] = await Promise.all([fetch('model.json').then(r => r.json()), fetch('meshes.b64.txt').then(r => r.text()).then(t => { const b = atob(t.trim()), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; })]);
+  M = mj;
+  const geos = {};
+  for (const [name, m] of Object.entries(M.meshes)) {
+    const q = new Int16Array(bin, m.voff, m.vcount * 3), pos = new Float32Array(m.vcount * 3);
+    for (let i = 0; i < q.length; i++) pos[i] = m.lo[i % 3] + (q[i] + 32767) * m.sc[i % 3];
+    const idx = m.i32 ? new Uint32Array(bin, m.ioff, m.icount) : new Uint16Array(bin, m.ioff, m.icount);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(new THREE.BufferAttribute(idx.slice(), 1));
+    g.computeBoundingSphere(); geos[name] = g;
+  }
+  const body = Object.fromEntries(M.bodies.map(b => [b.name, b]));
+  const cen = {};
+  for (const p of M.parts) (cen[p.body] = cen[p.body] || []).push(p.center);
+  for (const k in cen) cen[k] = [0, 1, 2].map(a => cen[k].reduce((s, c) => s + c[a], 0) / cen[k].length);
+  for (const p of M.parts) {
+    const kind = info(p).kind;
+    const mat = new THREE.MeshStandardMaterial({color: kind.c, roughness: kind === KIND.lager ? .35 : .62, metalness: kind === KIND.lager ? .6 : 0, flatShading: true});
+    const mesh = new THREE.Mesh(geos[p.mesh], mat);
+    const r = p.rot, t = p.pos;
+    const fade = mat.clone(); fade.transparent = true; fade.opacity = .16; fade.depthWrite = false;
+    mesh.userData = {p, mat, fade, base: new THREE.Matrix4().set(r[0][0], r[0][1], r[0][2], t[0], r[1][0], r[1][1], r[1][2], t[1], r[2][0], r[2][1], r[2][2], t[2], 0, 0, 0, 1)};
+    // explode vectors: body chain (joint origins) + spread inside the body
+    let b = body[p.body], chain = [0, 0, 0];
+    while (b && b.parent) { const pb = body[b.parent]; for (let a = 0; a < 3; a++) chain[a] += b.origin[a] - pb.origin[a]; b = pb; }
+    const own = p.center.map((c, a) => c - cen[p.body][a]);
+    mesh.userData.ev = chain.map((c, a) => c * 1.1 + own[a] * .9);
+    mesh.matrixAutoUpdate = false; root.add(mesh); meshes.push(mesh);
+  }
+  $('loading').remove();
+  buildTags(); renderServos(); go(0, true);
+}
+
+function place() {
+  for (const m of meshes) {
+    const e = m.userData.ev;
+    m.matrix.copy(m.userData.base).premultiply(new THREE.Matrix4().makeTranslation(e[0] * ex, e[1] * ex, e[2] * ex));
+    m.matrixWorldNeedsUpdate = true;
+  }
+}
+
+function inStep(p, s) {
+  return (STEPS[s].sel || []).some(([b, list]) => b === p.body && (list === '*' || list.includes(p.mesh)));
+}
+function stepOf(p) { for (let s = 1; s < STEPS.length; s++) if (inStep(p, s)) return s; return 99; }
+
+let focus = [];
+function apply() {
+  focus = [];
+  // highlight = true colours; context = faded; irrelevant = ghost. No recolouring (print colours stay true).
+  for (const m of meshes) {
+    const p = m.userData.p, u = m.userData;
+    let vis = true, st = 'n';
+    if (mode === 'steps' && step > 0) { const s = stepOf(p); vis = s <= step; st = s === step ? 'h' : 'f'; }
+    if (mode === 'servos' && selServo) { const r = servoRole(selServo); st = (p.servo === selServo.id || p === r.inP || p === r.hornP) ? 'h' : 'g'; }
+    if (selPart) st = p === selPart ? 'h' : (st === 'g' ? 'g' : 'f');
+    m.visible = vis;
+    m.material = st === 'g' ? ghostMat : st === 'f' ? u.fade : u.mat;
+    if (st === 'h' && vis) focus.push(m);
+  }
+  updateTags();
+}
+
+// ---------- labels ----------
+const tags = [];
+function buildTags() {
+  for (const m of meshes) {
+    const p = m.userData.p;
+    if (!p.servo) continue;
+    const j = M.servos.find(s => s.id === p.servo);
+    const el = document.createElement('button'); el.type = 'button'; el.className = 'tag';
+    el.innerHTML = esc(p.servo) + '<small hidden>' + esc(JNL[j.joint]) + '</small>';
+    el.title = 'Servo ' + p.servo + ': ' + JNL[j.joint];
+    el.addEventListener('click', () => { switchTab('servos'); pickServo(j); });
+    labels.appendChild(el); tags.push({el, m});
+  }
+}
+let ptags = [];
+function updateTags() {
+  for (const t of tags) {
+    const id = t.m.userData.p.servo;
+    const on = (mode === 'servos' && selServo && selServo.id === id) || (mode === 'steps' && step > 0 && stepOf(t.m.userData.p) === step);
+    t.el.classList.toggle('on', on);
+    t.el.classList.toggle('dim', mode === 'servos' && selServo && !on);
+    t.el.querySelector('small').hidden = !on;
+  }
+  ptags.forEach(x => x.el.remove()); ptags = [];
+  if (mode === 'servos' && selServo) {
+    const r = servoRole(selServo);
+    for (const [p, txt] of [[r.inP, 'servo zit in'], [r.hornP, 'horn aan']]) {
+      if (!p) continue;
+      const el = document.createElement('div'); el.className = 'ptag';
+      el.innerHTML = '<b>' + esc(txt) + '</b> ' + esc(partName(p));
+      labels.appendChild(el); ptags.push({el, m: meshes.find(m => m.userData.p === p)});
+    }
+  }
+}
+const v3 = new THREE.Vector3();
+function project(m, el) {
+  const p = m.userData.p, e = m.userData.ev;
+  v3.set(p.center[0] + e[0] * ex, p.center[1] + e[1] * ex, p.center[2] + e[2] * ex).applyMatrix4(root.matrixWorld).project(camera);
+  const show = m.visible && v3.z < 1;
+  el.hidden = !show;
+  if (show) { el.style.left = ((v3.x + 1) / 2 * viewer.clientWidth) + 'px'; el.style.top = ((1 - v3.y) / 2 * viewer.clientHeight) + 'px'; }
+}
+
+// ---------- servo roles ----------
+function mainPart(bodyName, servo) {
+  if (servo && servo.joint === 'mouth') return M.parts.find(p => p.body === 'jaw_soft' && p.mesh === 'jaw');
+  return M.parts.find(p => p.body === bodyName && p.mesh === MAIN[bodyName]);
+}
+function servoRole(s) {
+  const inP = mainPart(s.housing_body);
+  const other = s.joint === 'mouth' ? null : (s.moves_body === s.housing_body ? s.parent_body : s.moves_body);
+  const hornP = s.joint === 'mouth' ? mainPart(null, s) : mainPart(other);
+  return {inP, hornP};
+}
+
+// ---------- step pane ----------
+function swatch(k) { return '<span class="sw" style="background:#' + k.c.toString(16).padStart(6, '0') + '"></span>'; }
+function renderStep() {
+  const s = STEPS[step];
+  const ps = step ? M.parts.filter(p => stepOf(p) === step) : [];
+  const groups = {};
+  for (const p of ps) { const k = p.servo ? 'Servo ' + p.servo : partName(p); (groups[k] = groups[k] || {p, n: 0}).n++; }
+  const servos = ps.filter(p => p.servo).map(p => p.servo).sort((a, b) => a - b);
+  $('pane-steps').innerHTML =
+    '<div class="stephead"><span class="stepno">' + (step || '0') + '</span><div><small>Stap ' + step + ' van ' + (STEPS.length - 1) + '</small><h2>' + esc(s.t) + '</h2></div></div>' +
+    (servos.length ? '<div>' + servos.map(i => '<span class="sid">' + i + '</span>').join('') + '</div>' : '') +
+    '<p class="steptext">' + esc(s.x) + '</p>' +
+    '<div class="nav"><button type="button" id="prev"' + (step ? '' : ' disabled') + '>← Vorige</button><button type="button" class="primary" id="next"' + (step < STEPS.length - 1 ? '' : ' disabled') + '>Volgende →</button></div>' +
+    (ps.length ? '<h4>Onderdelen in deze stap</h4><ul class="parts">' + Object.entries(groups).map(([k, g]) => {
+      const i = info(g.p); return '<li data-i="' + g.p.i + '">' + swatch(i.kind) + '<span>' + esc(k) + (g.n > 1 ? ' ×' + g.n : '') + '</span><span>' + esc(g.p.servo ? JNL[M.servos.find(x => x.id === g.p.servo).joint] : i.kind.t) + '</span></li>';
+    }).join('') + '</ul>' : '') +
+    '<h4>Alle stappen</h4><ol class="steps">' + STEPS.map((x, i) => '<li data-s="' + i + '"' + (i === step ? ' aria-current="step"' : '') + '><b>' + i + '</b><span>' + esc(x.t) + '</span></li>').join('') + '</ol>' +
+    '<p class="note">Vormen en posities komen uit het simulatiemodel van de ontwerper (robot_walk.xml). Daar zijn de servo\'s XL330-blokjes; jouw HD-1910\'s zitten op dezelfde plek. Volgorde volgt de gewrichtsketen; schroefmaten staan in het officiële montageboekje.</p>';
+  $('prev').onclick = () => go(step - 1); $('next').onclick = () => go(step + 1);
+  $('pane-steps').querySelectorAll('[data-s]').forEach(li => li.onclick = () => go(+li.dataset.s));
+  $('pane-steps').querySelectorAll('[data-i]').forEach(li => li.onclick = () => pickPart(M.parts[+li.dataset.i]));
+}
+function go(s, first) {
+  step = Math.max(0, Math.min(STEPS.length - 1, s)); selPart = null; $('card').hidden = true;
+  renderStep(); apply(); frame(step === 0 ? meshes : focus, first);
+}
+
+// ---------- servo pane ----------
+function renderServos() {
+  const grp = [['Rechterbeen', [10, 11, 12, 13, 14]], ['Linkerbeen', [20, 21, 22, 23, 24]], ['Nek en kop', [30, 31, 32, 33, 34]]];
+  const short = {hip_yaw: 'heup draai', hip_roll: 'heup zij', hip_pitch: 'heup v/a', knee: 'knie', ankle: 'enkel', neck_pitch: 'nek', head_pitch: 'kop knik', head_yaw: 'kop draai', head_roll: 'kop kantel', mouth: 'snavel'};
+  const sh = j => short[j.replace(/^(left|right)_/, '')] || j;
+  let h = grp.map(([t, ids]) => '<div class="sgroup"><h4>' + t + '</h4><div class="sgrid">' + ids.map(id => {
+    const s = M.servos.find(x => x.id === id);
+    return '<button type="button" data-id="' + id + '" aria-pressed="' + (selServo && selServo.id === id) + '">' + id + '<small>' + esc(sh(s.joint)) + '</small></button>';
+  }).join('') + '</div></div>').join('');
+  if (selServo) {
+    const r = servoRole(selServo);
+    h += '<div class="sinfo"><h3>Servo ' + selServo.id + '</h3><p>' + esc(JNL[selServo.joint]) + ' <span style="color:var(--muted)">(' + esc(selServo.joint) + ')</span></p><dl class="role"><dt>Zit in</dt><dd>' + esc(partName(r.inP)) + '</dd><dt>Horn aan</dt><dd>' + esc(r.hornP ? partName(r.hornP) : '—') + '</dd></dl></div>';
+  } else h += '<p class="note" style="margin-top:4px">Kies een servo: je ziet dan in 3D in welk onderdeel hij zit en waar zijn horn (de draaiende schijf) aan vast moet.</p>';
+  h += '<p class="note">Komt overeen met <a href="https://github.com/JaccoVeldscholten/microduck-replica-cad/blob/master/servos/SERVO-PLACEMENT.md">SERVO-PLACEMENT.md</a>. Tip: schrijf het ID met stift op het onderdeel zodra de servo erin zit.</p>';
+  $('pane-servos').innerHTML = h;
+  $('pane-servos').querySelectorAll('[data-id]').forEach(b => b.onclick = () => pickServo(M.servos.find(x => x.id === +b.dataset.id)));
+}
+function pickServo(s) {
+  selServo = selServo && selServo.id === s.id ? null : s; selPart = null; $('card').hidden = true;
+  renderServos(); apply();
+  frame(selServo ? focus : meshes);
+}
+
+// ---------- part card ----------
+function pickPart(p) {
+  selPart = p; apply();
+  const i = info(p), rows = [];
+  rows.push(['Materiaal', i.kind.t]);
+  if (i.side) rows.push(['Kant', i.side]);
+  if (p.servo) { const s = M.servos.find(x => x.id === p.servo), r = servoRole(s); rows.push(['Beweegt', JNL[s.joint]], ['Zit in', partName(r.inP)], ['Horn aan', r.hornP ? partName(r.hornP) : '—']); }
+  else {
+    const inn = M.servos.filter(s => servoRole(s).inP === p).map(s => s.id), horn = M.servos.filter(s => servoRole(s).hornP === p).map(s => s.id);
+    if (inn.length) rows.push(['Servo\'s erin', inn.join(', ')]);
+    if (horn.length) rows.push(['Horn van servo', horn.join(', ')]);
+  }
+  const card = $('card');
+  card.innerHTML = '<button type="button" class="x" aria-label="Sluiten">×</button><h3>' + esc(partName(p)) + '</h3>' + (i.desc ? '<div>' + esc(i.desc) + '</div>' : '') + '<dl>' + rows.map(([a, b]) => '<dt>' + esc(a) + '</dt><dd>' + esc(b) + '</dd>').join('') + '</dl>';
+  card.hidden = false;
+  card.querySelector('.x').onclick = () => { selPart = null; card.hidden = true; apply(); };
+}
+
+// ---------- camera ----------
+let anim = null;
+function frame(list, instant) {
+  const box = new THREE.Box3();
+  root.updateMatrixWorld(true);
+  for (const m of list) if (m.visible) box.expandByObject(m);
+  if (box.isEmpty()) return;
+  const c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() / 2;
+  const dist = r / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * (camera.aspect < 1 ? 1.3 / camera.aspect : 1.15) * (list === meshes ? 1 : 1.35);
+  const dir = camera.position.clone().sub(controls.target).normalize();
+  const to = c.clone().add(dir.multiplyScalar(Math.max(dist, 150)));
+  if (instant || reduce) { controls.target.copy(c); camera.position.copy(to); return; }
+  anim = {t0: performance.now(), ft: controls.target.clone(), fp: camera.position.clone(), tt: c, tp: to};
+}
+
+// ---------- interaction ----------
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+function hit(ev) {
+  const r = canvas.getBoundingClientRect();
+  ndc.set((ev.clientX - r.left) / r.width * 2 - 1, -(ev.clientY - r.top) / r.height * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const h = ray.intersectObjects(meshes.filter(m => m.visible && m.material !== ghostMat), false)[0];
+  return h && h.object;
+}
+let down = null;
+canvas.addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
+canvas.addEventListener('pointerup', e => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
+  const o = hit(e); if (o) pickPart(o.userData.p); else if (selPart) { selPart = null; $('card').hidden = true; apply(); }
+});
+let lastMove = 0;
+canvas.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || e.buttons || performance.now() - lastMove < 50) return;
+  lastMove = performance.now();
+  const o = hit(e), tip = $('tip');
+  if (!o) { tip.hidden = true; canvas.style.cursor = ''; return; }
+  const r = viewer.getBoundingClientRect();
+  tip.textContent = partName(o.userData.p) + ' · ' + info(o.userData.p).kind.t;
+  tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px'; tip.hidden = false; canvas.style.cursor = 'pointer';
+});
+canvas.addEventListener('pointerleave', () => $('tip').hidden = true);
+$('explode').addEventListener('input', e => explode = e.target.value / 100);
+$('showtags').addEventListener('change', e => labels.hidden = !e.target.checked);
+$('fit').addEventListener('click', () => frame(mode === 'steps' && step ? focus : (mode === 'servos' && selServo ? focus : meshes)));
+function switchTab(t) {
+  mode = t;
+  $('tab-steps').setAttribute('aria-selected', t === 'steps'); $('tab-servos').setAttribute('aria-selected', t === 'servos');
+  $('pane-steps').hidden = t !== 'steps'; $('pane-servos').hidden = t !== 'servos';
+  selPart = null; $('card').hidden = true;
+  if (t === 'steps') go(step); else { apply(); frame(selServo ? focus : meshes); }
+}
+$('tab-steps').onclick = () => switchTab('steps'); $('tab-servos').onclick = () => switchTab('servos');
+addEventListener('keydown', e => {
+  if (mode !== 'steps' || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (e.key === 'ArrowRight') go(step + 1); if (e.key === 'ArrowLeft') go(step - 1);
+});
+
+function loop(t) {
+  requestAnimationFrame(loop);
+  if (!M) return;
+  const k = reduce ? 1 : .15;
+  if (Math.abs(ex - explode) > 1e-4) { ex += (explode - ex) * k; place(); }
+  if (anim) {
+    const u = Math.min(1, (t - anim.t0) / 650), e = 1 - Math.pow(1 - u, 3);
+    controls.target.lerpVectors(anim.ft, anim.tt, e); camera.position.lerpVectors(anim.fp, anim.tp, e);
+    if (u >= 1) anim = null;
+  }
+  controls.update(); renderer.render(scene, camera);
+  if (!labels.hidden) { for (const t of tags) project(t.m, t.el); for (const t of ptags) project(t.m, t.el); }
+}
+resize();
+load().then(() => { ex = explode; place(); frame(meshes, true); }).catch(err => { $('loading').textContent = 'Laden mislukt: ' + err.message; });
+requestAnimationFrame(loop);
+}
+</script>
