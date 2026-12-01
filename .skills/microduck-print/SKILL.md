@@ -19,6 +19,11 @@ on colour in images). The printer hardware + MCP + wifi quirks live in the
 global **`3d-print`** skill — read that too. This skill is the duck-specific layer.
 
 ## Where everything is
+- **3D assembly guide (artifact):** https://claude.ai/artifact/9BBM9YVAYPBxs7gy9Z86oc — exploded view, 12 build
+  steps, servo-ID tags. Source `docs/assembly/` (index.html + model.json + meshes.b64.txt; artifacts serve no
+  binaries → base64 text). Rebuild data: `python3 -I scripts/build-assembly-viewer.py <robot_walk.xml> <assets> docs/assembly`
+  (MJCF + STLs from upstream `fanhao375/microduck-replica` …/robot/microduck/). Republish: copy the 3 files to the
+  scratchpad (publish can't read outside cwd/scratchpad) and publish with that URL. Steps/labels live in index.html (STEPS, PART).
 - **Print checklist (keep it updated!):** `prints/PRINT-CHECKLIST.md` — every part, qty, colour,
   MCP model, status, history. Update it on every slice/queue/start/done/fail and commit+push.
 - **CAD repo (public fork):** `github.com/JaccoVeldscholten/microduck-replica-cad`

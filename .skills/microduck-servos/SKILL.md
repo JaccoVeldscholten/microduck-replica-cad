@@ -51,6 +51,8 @@ After every ID write, fill in that servo's row: `status` (`gezet YYYY-MM-DD`, ad
 labels them physically with a pen in parallel — keep the table in sync. Commit + push.
 
 ## Servo → printed part
+3D view of the same (click a servo ID → 'zit in' / 'horn aan'): https://claude.ai/artifact/9BBM9YVAYPBxs7gy9Z86oc
+(source `docs/assembly/`, see the microduck-print skill).
 `servos/SERVO-PLACEMENT.md`: per ID which part the servo body sits in and what its horn drives
 (derived from the designer's MJCF `robot_walk.xml`). Use it during assembly.
 
