@@ -21,9 +21,9 @@ Colour is written out in text (Jacco is colour-blind).
 | 6 | leg | 2/2 | black PETG | duck_leg | 24 min | done 2026-12-01 | |
 | 7 | hip_l | 1/2 | black PETG | duck_hip_l | 37 min | ✅ done (bed zwart_vrij) | same part for both hips |
 | 8 | hip_l | 2/2 | black PETG | duck_hip_l | 37 min | ✅ done (bed zwart_vrij) | |
-| 9 | ankle_left | 1 | black PETG | duck_ankle_left | 63 min | printing (bed zwart_sup1) | |
+| 9 | ankle_left | 1 | black PETG | duck_ankle_left | 63 min | ✅ done (bed zwart_sup1) | |
 | 10 | ankle_right | 1 | black PETG | duck_ankle_right | 63 min | queued (bed zwart_sup2) | |
-| 11 | motor_support | 1 | black PETG | duck_motor_support | 75 min | printing (bed zwart_sup1) | |
+| 11 | motor_support | 1 | black PETG | duck_motor_support | 75 min | ✅ done (bed zwart_sup1) | |
 | 12 | power_support | 1 | black PETG | duck_power_support | 2h35 | queued (bed zwart_sup2) | with brim (tall, small footprint) |
 | 13 | banana_pcb_locker | 1 | black PETG | duck_banana_pcb_locker | 3 min | ✅ done (bed zwart_vrij) | no support |
 | 14 | bearing_roll | 1/2 | black PETG | duck_bearing_roll | 6 min | ✅ done (bed zwart_vrij) | hip-roll bearing seat; no support; designer suggests aluminium |
@@ -57,7 +57,7 @@ Colour is written out in text (Jacco is colour-blind).
 | 34 | sole_left | 1 | yellow TPU | | | — | Jacco's choice (designer: hard) |
 | 35 | sole_right | 1 | yellow TPU | | | — | Jacco's choice (designer: hard) |
 
-**Progress:** 11/35 done · black 11/15 (3 printing on bed zwart_sup1, 2 queued on zwart_sup2) · white 0/15 · TPU 0/5.
+**Progress:** 13/35 done · black 13/15 (2 queued on bed zwart_sup2) · yaw_roll_motion reprinted with support · white 0/15 · TPU 0/5.
 Next: black parts via the queue ("Bed leeg → start volgende"), one part per job.
 
 ## Support decisions (Jacco, 2026-12-01, via review page)
@@ -71,7 +71,7 @@ Review page: https://claude.ai/artifact/YLzCJ6LbPDJEFLSaAdbR27 · support type =
 | ankle_left / ankle_right | designer | normaal | ~65 min each |
 | leg ×2 | designer | normaal | 24 min |
 | motor_support | designer | normaal | 72 min |
-| yaw_roll_motion | designer | normaal (reprint queued) | 38 min |
+| yaw_roll_motion | designer | normaal (reprinted on zwart_sup1) | 38 min |
 | yaw2roll, bearing_roll, banana_pcb_locker | designer | none | |
 
 ## White PETG plan (visible parts → `mooi=true`)
@@ -121,5 +121,5 @@ Not these: 6700 = 10×15×**4** (1 mm too thick), 6702 = **15**×21×4, 6703 = *
 | 2026-12-01 | duck_leg (1/2) | OK | 15:48, normaal support |
 | 2026-12-01 | duck_leg (2/2) | OK | 16:43 |
 | 2026-12-01 | bed zwart_vrij (hip_l×2 tipped, banana, bearing_roll×2) | ✅ done | 20:10–~21:45, no support |
-| 2026-12-01 | bed zwart_sup1 (ankle_left, motor_support, yaw_roll_motion) | printing | started 22:47, normaal support, 2.9 h |
+| 2026-12-01 | bed zwart_sup1 (ankle_left, motor_support, yaw_roll_motion) | ✅ done | 22:47–~01:50, normaal support |
 | 2026-12-01 | bed zwart_sup2 (ankle_right, power_support lying) | queued (next) | normaal support + brim, 2.7 h |
