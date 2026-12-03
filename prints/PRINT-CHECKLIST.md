@@ -57,7 +57,7 @@ Colour is written out in text (Jacco is colour-blind).
 | 34 | sole_left | 1 | yellow TPU | | | — | Jacco's choice (designer: hard) |
 | 35 | sole_right | 1 | yellow TPU | | | — | Jacco's choice (designer: hard) |
 
-**Progress:** 15/35 done · black 15/15 ✅ · yaw_roll_motion reprinted with support · white 0/15 · TPU 0/5.
+**Progress:** 15/35 done · black 15/15 ✅ · yaw_roll_motion reprinted with support · white 0/15 (5 printing on bed wit_klein) · TPU 0/5.
 Next: black parts via the queue ("Bed leeg → start volgende"), one part per job.
 
 ## Support decisions (Jacco, 2026-12-01, via review page)
@@ -123,3 +123,4 @@ Not these: 6700 = 10×15×**4** (1 mm too thick), 6702 = **15**×21×4, 6703 = *
 | 2026-12-01 | bed zwart_vrij (hip_l×2 tipped, banana, bearing_roll×2) | ✅ done | 20:10–~21:45, no support |
 | 2026-12-01 | bed zwart_sup1 (ankle_left, motor_support, yaw_roll_motion) | ✅ done | 22:47–~01:50, normaal support |
 | 2026-12-01 | bed zwart_sup2 (ankle_right, power_support lying) | ✅ done | 07:27–~10:15, normaal support + brim |
+| 2026-12-03 | bed wit_klein (rigidity plate ×2, neck, neck_2, trunk_base) | printing | 20:10, nozzle 2 white PETG 235 °C, mooi 0.12, 75 min |
