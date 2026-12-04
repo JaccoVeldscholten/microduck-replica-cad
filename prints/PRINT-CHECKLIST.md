@@ -57,7 +57,7 @@ Colour is written out in text (Jacco is colour-blind).
 | 34 | sole_left | 1 | yellow TPU | | | — | Jacco's choice (designer: hard) |
 | 35 | sole_right | 1 | yellow TPU | | | — | Jacco's choice (designer: hard) |
 
-**Progress:** 15/35 done · black 15/15 ✅ · yaw_roll_motion reprinted with support · white 0/15 (wit_klein came loose → reprint; face_part printing) · TPU 0/5.
+**Progress:** 15/35 done · black 15/15 ✅ · yaw_roll_motion reprinted with support · white 0/15 (face_part done; wit_klein came loose → reprint) · TPU 0/5.
 Next: black parts via the queue ("Bed leeg → start volgende"), one part per job.
 
 ## Support decisions (Jacco, 2026-12-01, via review page)
@@ -126,4 +126,4 @@ Not these: 6700 = 10×15×**4** (1 mm too thick), 6702 = **15**×21×4, 6703 = *
 | 2026-12-01 | bed zwart_sup2 (ankle_right, power_support lying) | ✅ done | 07:27–~10:15, normaal support + brim |
 | 2026-12-03 | bed wit_klein (rigidity plate ×2, neck, neck_2, trunk_base) | ⚠️ came loose | 20:10–21:39, no brim, Z not tuned, nozzle 2 white PETG 235 °C, mooi 0.12, 75 min |
 | 2026-12-04 | eerste-laag-test | OK | nozzle 2 white PETG: re-select T1 after G28 (after a reboot it printed on nozzle 1), z_offset −0.05 mm = good |
-| 2026-12-04 | face_part | printing | 09:12, nozzle 2, mooi 0.12, z_offset −0.05, 88 min |
+| 2026-12-04 | face_part | ✅ done (check) | 09:12–10:50, nozzle 2, mooi 0.12, z_offset −0.05, 88 min |
