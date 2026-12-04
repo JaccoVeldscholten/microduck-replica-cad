@@ -67,6 +67,22 @@ python3 -I servos/set-servo-id.py --from 1 --to 14 --test   # explicit + gentle 
 The tool refuses to write unless exactly one servo responds (or `--from` is given).
 It prints firmware / voltage / temp / position per servo.
 
+## Health check: is it connected / broken?
+`servos/servo-check.py` gives one verdict per servo as text (no colour), one of
+`[ OK ]`, `[LET OP]`, `[KAPOT]` or `[ ---- ]` (= not connected). It
+pings 20× (counting misses as a sign of loose wiring), reads the error bits from the reply and reg 65
+(voltage/encoder/overheat/overcurrent/overload), checks voltage and temperature against the
+servo's own limits, and checks that the encoder stays steady at rest. Exit codes: 0 OK, 1 LET OP,
+2 KAPOT or missing, 3 no URT-2.
+```
+python3 -I servos/servo-check.py                 # whatever is on the bus
+python3 -I servos/servo-check.py --ids 12        # expect 12, shows [ ---- ] if absent
+python3 -I servos/servo-check.py --all-joints    # expect all 15 (robot bus)
+python3 -I servos/servo-check.py --move          # + ±200-step move test, torque off after
+python3 -I servos/servo-check.py --watch         # live, 1 s refresh — plug/unplug and see it
+```
+`--move` only on the bench or an unloaded joint.
+
 ## Testing a servo
 `--test` enables torque, does a gentle ±300-step sweep within the angle limits,
 then drops torque so the servo is free again. For an **audible** test, a bigger/
