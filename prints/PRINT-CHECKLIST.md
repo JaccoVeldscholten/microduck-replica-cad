@@ -129,3 +129,4 @@ Not these: 6700 = 10×15×**4** (1 mm too thick), 6702 = **15**×21×4, 6703 = *
 | 2026-12-04 | face_part | ✅ done (check) | 09:12–10:50, nozzle 2, mooi 0.12, z_offset −0.05, 88 min |
 | 2026-12-04 | bed wit_klein reprint | stopped 11:07 (PETG temps on PLA) | 11:03, nozzle 2, mooi 0.12, z_offset −0.05, brim, 84 min |
 | 2026-12-04 | bed wit_klein (PLA) | ✅ done (check) | 11:10–12:42, nozzle 2 HS-PLA 200 °C, mooi 0.12, z_offset −0.05, brim |
+| 2026-12-04 | top_head_shell | printing | 12:51, PLA 200 °C, mooi 0.12, z_offset −0.05, no brim, ~8 h, 13.9 MB went over wifi |
