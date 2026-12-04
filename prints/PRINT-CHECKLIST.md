@@ -127,3 +127,4 @@ Not these: 6700 = 10×15×**4** (1 mm too thick), 6702 = **15**×21×4, 6703 = *
 | 2026-12-03 | bed wit_klein (rigidity plate ×2, neck, neck_2, trunk_base) | ⚠️ came loose | 20:10–21:39, no brim, Z not tuned, nozzle 2 white PETG 235 °C, mooi 0.12, 75 min |
 | 2026-12-04 | eerste-laag-test | OK | nozzle 2 white PETG: re-select T1 after G28 (after a reboot it printed on nozzle 1), z_offset −0.05 mm = good |
 | 2026-12-04 | face_part | ✅ done (check) | 09:12–10:50, nozzle 2, mooi 0.12, z_offset −0.05, 88 min |
+| 2026-12-04 | bed wit_klein reprint | printing | 11:03, nozzle 2, mooi 0.12, z_offset −0.05, brim, 84 min |
