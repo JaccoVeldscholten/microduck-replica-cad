@@ -93,7 +93,7 @@ global **`3d-print`** skill — read that too. This skill is the duck-specific l
    job starts via the HA "Bed leeg → start volgende" push or `wachtrij_volgende_starten`.
 
 ## White = visible parts
-**White PETG is loaded on nozzle 2** (black stays on nozzle 1). Tested 2026-12-04: `slice_model(..., extruder=2, materiaal="PETG", z_offset=-0.05, mooi=true)` → good first layer. Without z_offset, thin flat plates came loose (bed wit_klein). Without materiaal, nozzle 2 prints at PLA 200 °C.
+**White on nozzle 2 is HS-PLA "Frost White"** (spool label: 200–240 °C, bed 25–60 °C), NOT PETG. Black PETG stays on nozzle 1. Use `slice_model(..., extruder=2, materiaal="PLA", z_offset=-0.05, mooi=true)`. Printing it with PETG temps (235 °C) gave bad quality + loose thin plates (2026-12-03/04). Check the spool label before assuming the material.
 Slice white PETG with `slice_model(..., mooi=true)` (slow outer wall, top ironing, monotonic). Per-part layer
 height + wifi/USB route: table "White PETG plan" in `prints/PRINT-CHECKLIST.md`. Head shells exceed wifi → USB stick.
 

@@ -75,7 +75,7 @@ Review page: https://claude.ai/artifact/YLzCJ6LbPDJEFLSaAdbR27 · support type =
 | yaw2roll, bearing_roll, banana_pcb_locker | designer | none | |
 
 ## White PETG plan (visible parts → `mooi=true`)
-**White PETG is on nozzle 2:** `slice_model(..., extruder=2, materiaal="PETG", z_offset=-0.05, mooi=true)`.
+**White on nozzle 2 is HS-PLA Frost White (not PETG):** `slice_model(..., extruder=2, materiaal="PLA", z_offset=-0.05, mooi=true)`. face_part was printed at PETG temps (235 °C) → quality not OK.
 Tested slices 2026-12-01 (4 walls, 15 % infill, `slice_model(..., mooi=true)`: outer wall 20 mm/s, ironing on top layer, monotonic top skin, seam in inner corners). Wifi limit ≈ 5 MB.
 
 | Part | Layer | Time | G-code | Route |
@@ -127,4 +127,4 @@ Not these: 6700 = 10×15×**4** (1 mm too thick), 6702 = **15**×21×4, 6703 = *
 | 2026-12-03 | bed wit_klein (rigidity plate ×2, neck, neck_2, trunk_base) | ⚠️ came loose | 20:10–21:39, no brim, Z not tuned, nozzle 2 white PETG 235 °C, mooi 0.12, 75 min |
 | 2026-12-04 | eerste-laag-test | OK | nozzle 2 white PETG: re-select T1 after G28 (after a reboot it printed on nozzle 1), z_offset −0.05 mm = good |
 | 2026-12-04 | face_part | ✅ done (check) | 09:12–10:50, nozzle 2, mooi 0.12, z_offset −0.05, 88 min |
-| 2026-12-04 | bed wit_klein reprint | printing | 11:03, nozzle 2, mooi 0.12, z_offset −0.05, brim, 84 min |
+| 2026-12-04 | bed wit_klein reprint | stopped 11:07 (PETG temps on PLA) | 11:03, nozzle 2, mooi 0.12, z_offset −0.05, brim, 84 min |
